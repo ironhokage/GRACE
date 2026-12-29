@@ -72,8 +72,9 @@ namespace LucentCore
 
             m_LastMouseState = mouseState;
 
-            float fYawDelta = MouseDeltaX * m_fRotationSpeed;
-            float fPitchDelta = MouseDeltaY * m_fRotationSpeed;
+            const float zoomSensitivity = sensitivityScale();
+            float fYawDelta = MouseDeltaX * m_fRotationSpeed * zoomSensitivity;
+            float fPitchDelta = MouseDeltaY * m_fRotationSpeed * zoomSensitivity;
 
             float inverseT = (glm::abs(m_lookAt_Pitch) - glm::radians(m_fPitchUpperLimitStart))/
                                 (glm::half_pi<glm::float32>() - glm::radians(m_fPitchUpperLimitStart));
@@ -152,8 +153,8 @@ namespace LucentCore
 
     // Camera orientation
     void Camera::SetRotation(float Yaw, float Pitch) {
-      m_fYawAngle = Yaw;
-      m_fPitchAngle = Pitch;
+        m_fYawAngle = Yaw;
+        m_fPitchAngle = Pitch;
     }
 
     // Projection
@@ -166,11 +167,13 @@ namespace LucentCore
         m_ProjAttribs.NearClipPlane = NearClipPlane;
         m_ProjAttribs.FarClipPlane  = FarClipPlane;
         m_ProjAttribs.AspectRatio   = AspectRatio;
-        m_ProjAttribs.FOV           = FOV;
+        m_ProjAttribs.FOV = glm::degrees(FOV);
+
         m_ProjAttribs.PreTransform  = SrfPreTransform;
 
-        m_ProjMatrix = glm::perspectiveLH_ZO(
-            FOV + m_target, AspectRatio, NearClipPlane, FarClipPlane); 
+       m_ProjMatrix = glm::perspectiveLH_ZO(
+        glm::radians(fov()), AspectRatio, NearClipPlane, FarClipPlane);
+
     }
 
     // Smoothing helpers
@@ -220,14 +223,19 @@ namespace LucentCore
         return glm::log(halfTan(m_ProjAttribs.FOV) / halfTan(fovDegrees)); 
     }
 
-    float Camera::sensitivityScale() const { return glm::clamp(glm::exp(-m_zoom), m_ProjAttribs.minSensitivity, 1.0f); }
+    float Camera::sensitivityScale() const { 
+        return glm::clamp(glm::exp(-m_zoom), m_ProjAttribs.minSensitivity, 1.0f); 
+    }
 
     void Camera::OnScroll(float scrollY) {
         if (glm::abs(scrollY) <= m_ProjAttribs.scrollDeadzone) return;
+
+        int direction = (scrollY > 0.01f) ? 1 : (scrollY < 0.01f && scrollY != 0.0f) ? -1 : 0;
        
-        m_target = glm::clamp(m_target + scrollY * m_ProjAttribs.zoomPerStep,
-                            zoomForFov(m_ProjAttribs.maxFOV),
-                            zoomForFov(m_ProjAttribs.minFOV));
+        m_target = glm::clamp(
+            m_target + direction * m_ProjAttribs.zoomPerStep,
+            0.0f,
+            zoomForFov(m_ProjAttribs.zoomInLimitFOV));
     }
 
     #pragma endregion

@@ -32,10 +32,8 @@ public:
             /** Vertical field of view. */
             glm::float32           FOV = 60.0f;
             // Zoom limits and scroll behavior.
-            /** Most zoomed in FOV */
-            glm::float32           minFOV     = 0.5f; 
-            /** Most zoomed out FOV */ 
-            glm::float32           maxFOV     = 120.0f; 
+            /** FOV limit at maximum zoom-in. */
+            glm::float32           zoomInLimitFOV = 0.7f;
             /** Strength of one scroll notch */
             glm::float32  zoomPerStep = 0.2f;
             /** Seconds; higher = longer glide */  
@@ -43,7 +41,7 @@ public:
             /** Deltas this small are ignored */ 
             glm::float32  scrollDeadzone = 0.01f; 
             /** Lowest look speed multiplier */
-            glm::float32  minSensitivity = 0.25f; 
+            glm::float32  minSensitivity = 0.15f; 
             /** Pre-transform applied by the display surface. */
             Diligent::SURFACE_TRANSFORM PreTransform  = Diligent::SURFACE_TRANSFORM_IDENTITY;
         };
@@ -70,7 +68,6 @@ public:
         void Reset();                 // glide back to the default FOV
         void UpdateZoom(float ElapsedTime);  
         float fov() const;
-        bool isZooming() const { return m_zoom != m_target || m_velocity != 0.0f; }
         /** Scales look speed with magnification, within [minSensitivity, 1]. */
         float sensitivityScale() const;
         
