@@ -31,6 +31,7 @@ private:
         void Update(float deltaTime);
         void KeyEvent(Input::Key key, Input::KeyState state) override;
         void MouseEvent(glm::vec2 pos) override;
+        void MouseScroll(glm::vec2 pos) override;
         void FramebufferResized(int width, int height) override;
 
         Input m_Input;

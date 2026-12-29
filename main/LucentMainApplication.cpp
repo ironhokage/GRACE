@@ -76,6 +76,10 @@ namespace LucentCore
     void LucentMainApplication::Update(float deltaTime) {
 
         m_Camera.Update(m_Input, deltaTime);
+        float scrollInput = m_Input.GetMouseState().WheelDelta.y;
+        m_Camera.OnScroll(scrollInput);
+        m_Camera.UpdateZoom(deltaTime);
+        m_Input.ClearState();
         const Diligent::SwapChainDesc& swapChainDesc = m_Graphics.GetSwapChain()->GetDesc();
 
         float aspectRatio = static_cast<float>(swapChainDesc.Width) / static_cast<float>(swapChainDesc.Height);
@@ -86,15 +90,21 @@ namespace LucentCore
                 aspectRatio,
                 glm::radians(45.0f),
                 m_Graphics.GetSwapChain()->GetDesc().PreTransform);
+
         m_SceneRenderer.SetProjMatrix(m_Camera.GetProjMatrix());
         m_SceneRenderer.SetViewMatrix(m_Camera.GetViewMatrix());
     }
+
     void LucentMainApplication::KeyEvent(Input::Key key, Input::KeyState state) {
         m_Input.OnKeyEvent(key, state);
     }
 
     void LucentMainApplication::MouseEvent(glm::vec2 pos) {
         m_Input.OnMouseEvent(pos);
+    }
+
+    void LucentMainApplication::MouseScroll(glm::vec2 pos) {
+        m_Input.SetScrolWheelState(pos);
     }
 
     void LucentMainApplication::FramebufferResized(int width, int height) {

@@ -57,6 +57,8 @@ namespace LucentCore
         virtual void KeyEvent(Input::Key key, Input::KeyState state) = 0;
         /** Handles cursor movement in the derived application. */
         virtual void MouseEvent(glm::vec2 pos) = 0;
+        /** Handles mouse scroll wheel in the derived application. */
+        virtual void MouseScroll(glm::vec2 pos) = 0;
         /** Handles framebuffer resize in the derived application. */
         virtual void FramebufferResized(int width, int height) = 0;
 

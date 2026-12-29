@@ -140,7 +140,13 @@ namespace LucentCore
         pSelf->FramebufferResized(w, h);
     };
 
-    void Window::OnMouseWheel(GLFWwindow *wnd, double dx, double dy) {}
+    void Window::OnMouseWheel(GLFWwindow *wnd, double dx, double dy) 
+    {
+        auto* pSelf = static_cast<Window*>(glfwGetWindowUserPointer(wnd));
+        if (pSelf)
+            pSelf->MouseScroll({dx,dy});
+
+    }
 
     void Window::SetWindowPlatformSpecificHints(bool useOpenGL)
     {

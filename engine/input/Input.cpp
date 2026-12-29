@@ -24,12 +24,6 @@ namespace LucentCore
         if (m_OnMouse)
             m_OnMouse(pos);
     }
-
-    const MouseState & Input::GetMouseState()
-    {
-        return m_MouseState;
-    }
-
     void Input::Update()
     {
         std::vector<ActiveKey>::iterator it;
@@ -41,9 +35,11 @@ namespace LucentCore
 
             switch (it->state)
             {
-            case KeyState::Release: it = m_ActiveKeys.erase(it); break;
-            case KeyState::Press:   it->state = KeyState::Repeat; ++it; break;
-            case KeyState::Repeat:  ++it; break;
+                case KeyState::Release: it = m_ActiveKeys.erase(it); break;
+                case KeyState::Press:   it->state = KeyState::Repeat; ++it; break;
+                case KeyState::Repeat:  ++it; break;
+                case KeyState::None:
+                  break;
             }
         }
     }
@@ -58,5 +54,8 @@ namespace LucentCore
             }
        }
        return false;
+    }
+    void Input::ClearState() {
+        m_MouseState.WheelDelta = {0.0f, 0.0f};
     }
 }

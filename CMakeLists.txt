@@ -86,8 +86,8 @@ add_executable(LucentCore
         engine/graphics/GraphicsDevice.h
         engine/shaders/Shader.cpp
         engine/shaders/Shader.h
-        engine/scene/Camera.h
-        engine/scene/Camera.cpp
+        engine/camera/Camera.h
+        engine/camera/Camera.cpp
         engine/mesh/MeshBuilder.h
         engine/mesh/MeshBuilder.cpp
         engine/scene/SceneRenderer.cpp
@@ -159,6 +159,7 @@ target_include_directories(LucentCore PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/shaders
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/commands
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/scene
+        ${CMAKE_CURRENT_SOURCE_DIR}/engine/camera
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/geometry
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/mesh
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/texture

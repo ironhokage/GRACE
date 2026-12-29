@@ -72,9 +72,8 @@ private:
         glm::mat4                                                 m_RotationMatrix{1.0f};
         glm::mat4                                                 m_WorldViewProjMatrix{1.0f};
 
-
         int                  m_GridSize   = 18;
-        static constexpr int MaxGridSize  = 256;
+        static constexpr int MaxGridSize  = 18;
         static constexpr int MaxInstances = MaxGridSize * MaxGridSize * MaxGridSize;
     };
 

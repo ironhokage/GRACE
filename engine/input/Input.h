@@ -4,6 +4,7 @@
 #include <vector>
 #include "GLFW/glfw3.h"
 #include "glm/glm.hpp"
+#include "DebugUtilities.hpp"
 
 namespace LucentCore
 {
@@ -15,7 +16,7 @@ namespace LucentCore
         /** Cursor y coordinate; initialized to -1 until received. */
         glm::float32        PosY   = -1;
         /** Reserved for wheel input; currently remains zero. */
-        glm::float32        WheelDelta = 0;
+        glm::vec2        WheelDelta = {0.0f, 0.0f};
     };
 
     /** Stores input state and dispatches key and mouse callbacks. */
@@ -41,9 +42,7 @@ namespace LucentCore
 
             KB_Up = GLFW_KEY_Q,
             KB_Down = GLFW_KEY_E,
-
-            KB_ShiftDown = GLFW_KEY_LEFT_SHIFT,
-            KB_ControlDown = GLFW_KEY_LEFT_CONTROL
+            TotalKeys = GLFW_NO_CURRENT_CONTEXT
         };
 
         /** State transitions reported for a key or mouse button. */
@@ -52,6 +51,7 @@ namespace LucentCore
             Release = GLFW_RELEASE,
             Press   = GLFW_PRESS,
             Repeat  = GLFW_REPEAT,
+            None    = GLFW_RELEASE_BEHAVIOR_NONE
         };
 
         /** Callback invoked during Update for active key events. */
@@ -70,12 +70,14 @@ namespace LucentCore
         /** Records a cursor position and immediately dispatches the mouse handler. */
         void OnMouseEvent(glm::vec2 pos);
         /** @return The latest cursor position and wheel state. */
-        const MouseState& GetMouseState();
-
+        const MouseState& GetMouseState() { return m_MouseState; }
+        void SetScrolWheelState(glm::vec2 wheelData) { m_MouseState.WheelDelta = wheelData; }
+    
         /** Dispatches queued key events and advances pressed keys to Repeat. */
         void Update();
         /** @return True while the key is pressed or repeating. */
         bool IsKeyDown(Key Key) const;
+        void ClearState();
 
     private:
         struct ActiveKey

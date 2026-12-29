@@ -4,11 +4,33 @@
 #include "glm/ext.hpp"
 #include "glm/ext/quaternion_geometric.hpp"
 #include "glm/geometric.hpp"
+#include "glm/trigonometric.hpp"
 
 namespace LucentCore 
 {
+    #pragma region Normal Camera
+
+    // Lifecycle
     Camera::~Camera() {}
 
+    bool Camera::Initialize() { 
+    try
+        {
+            SetPos(glm::vec3(4.0f, 3.0f, 4.0f));
+
+            SetRotationSpeed(0.005f);
+            SetMoveSpeed(3.15f);
+
+            return true;
+        }
+        catch(const std::exception& e){
+            std::cerr << "Failed to initialize camera: "
+                      << e.what() << std::endl;
+            return false;
+        }
+    }
+
+    // Per-frame camera update
     void Camera::Update(Input &inputController, float ElapsedTime) 
     {
         // Forward/Backward Camera Movement
@@ -29,15 +51,6 @@ namespace LucentCore
 
         CalculateSmoothMovement(ElapsedTime, CamMoveDir, DesiredAxis);
 
-        bool isSpeedUpScale = inputController.IsKeyDown(Input::Key::KB_ShiftDown);
-        bool isSuperSpeedUpScale =
-            inputController.IsKeyDown(Input::Key::KB_ControlDown);
-
-        if (isSpeedUpScale)
-            CamMoveDir *= m_fSpeedUpScale;
-        if (isSuperSpeedUpScale)
-            CamMoveDir *= m_fSuperSpeedUpScale;
-
         CamMoveDir = glm::clamp(CamMoveDir, -25.0f, 25.0f);
 
         m_fCurrentSpeed = length(CamMoveDir);
@@ -49,11 +62,12 @@ namespace LucentCore
             float MouseDeltaX = 0;
             float MouseDeltaY = 0;
 
-            if (m_LastMouseState.PosX >= 0 && m_LastMouseState.PosY >= 0 &&
-                inputController.IsKeyDown(Input::Key::MB_Right)) 
+            float check = inputController.IsKeyDown(Input::Key::MB_Right) || inputController.IsKeyDown(Input::Key::MB_Left);
+
+            if (m_LastMouseState.PosX >= 0 && m_LastMouseState.PosY >= 0) 
             {
-                MouseDeltaX = mouseState.PosX - m_LastMouseState.PosX;
-                MouseDeltaY = mouseState.PosY - m_LastMouseState.PosY;
+                MouseDeltaX = (mouseState.PosX - m_LastMouseState.PosX) * check;
+                MouseDeltaY = (mouseState.PosY - m_LastMouseState.PosY) * check;
             }
 
             m_LastMouseState = mouseState;
@@ -61,13 +75,21 @@ namespace LucentCore
             float fYawDelta = MouseDeltaX * m_fRotationSpeed;
             float fPitchDelta = MouseDeltaY * m_fRotationSpeed;
 
-            if (inputController.IsKeyDown(Input::Key::MB_Right)) {
-            m_fYawAngle += fYawDelta * -m_fHandness;
-            m_fPitchAngle += fPitchDelta * -m_fHandness;
+            float inverseT = (glm::abs(m_lookAt_Pitch) - glm::radians(m_fPitchUpperLimitStart))/
+                                (glm::half_pi<glm::float32>() - glm::radians(m_fPitchUpperLimitStart));
 
-            m_fPitchAngle = glm::clamp(m_fPitchAngle, -glm::half_pi<glm::float32>(),
+            inverseT = glm::clamp(inverseT, 0.0f, 1.0f);
+            float towardLimit = (glm::sign(m_lookAt_Pitch) * glm::sign(fPitchDelta)) > 0.0f;
+            inverseT = 1 - inverseT * towardLimit * m_fHandness;
+
+            m_lookAt_Yaw += fYawDelta * m_fHandness * check;
+            m_lookAt_Pitch += fPitchDelta * check * inverseT;
+
+            m_lookAt_Pitch = glm::clamp(m_lookAt_Pitch, -glm::half_pi<glm::float32>(),
                                         +glm::half_pi<glm::float32>());
-            }
+                
+            CalculateSmoothRotation(ElapsedTime, m_fYawAngle,  m_lookAt_Yaw);
+            CalculateSmoothRotation(ElapsedTime, m_fPitchAngle,  m_lookAt_Pitch);
         }
 
         glm::mat4 ReferenceRotation = GetReferenceRotiation();
@@ -88,6 +110,7 @@ namespace LucentCore
         m_WorldMatrix = WorldRotation * glm::translate(glm::mat4{1.0f}, m_Pos);
     }
 
+    // Reference coordinate system
     glm::mat4 Camera::GetReferenceRotiation() const
     {
         return glm::mat4
@@ -126,19 +149,19 @@ namespace LucentCore
         m_ReferenceAheadAxis /= AheadLen;
 
     }
-    void Camera::SetLookAt(const glm::vec3 &LookAt)
-    {
-        glm::vec3 ViewDir = LookAt - m_Pos;
 
-        ViewDir = glm::mat3(GetReferenceRotiation()) * ViewDir ;
-
-        m_fYawAngle = atan2f(ViewDir.x, ViewDir.z);
-
-        float fXZLen  = sqrtf(ViewDir.z * ViewDir.z + ViewDir.x * ViewDir.x);
-        m_fPitchAngle = -atan2f(ViewDir.y, fXZLen);
+    // Camera orientation
+    void Camera::SetRotation(float Yaw, float Pitch) {
+      m_fYawAngle = Yaw;
+      m_fPitchAngle = Pitch;
     }
 
-    void Camera::SetProjAttribs(glm::float32 NearClipPlane, glm::float32 FarClipPlane, glm::float32 AspectRatio, glm::float32 FOV, Diligent::SURFACE_TRANSFORM SrfPreTransform)
+    // Projection
+    void Camera::SetProjAttribs(glm::float32 NearClipPlane, 
+        glm::float32 FarClipPlane, 
+        glm::float32 AspectRatio, 
+        glm::float32 FOV, 
+        Diligent::SURFACE_TRANSFORM SrfPreTransform)
     {
         m_ProjAttribs.NearClipPlane = NearClipPlane;
         m_ProjAttribs.FarClipPlane  = FarClipPlane;
@@ -147,47 +170,65 @@ namespace LucentCore
         m_ProjAttribs.PreTransform  = SrfPreTransform;
 
         m_ProjMatrix = glm::perspectiveLH_ZO(
-            FOV, AspectRatio, NearClipPlane, FarClipPlane); 
+            FOV + m_target, AspectRatio, NearClipPlane, FarClipPlane); 
     }
 
-    void Camera::SetRotation(float Yaw, float Pitch)
-    {
-        m_fYawAngle   = Yaw;
-        m_fPitchAngle = Pitch;
-    }
-
-    void Camera::SetSpeedUpScales(glm::float32 SpeedUpScale, glm::float32 SuperSpeedUpScale)
-    {
-        m_fSpeedUpScale      = SpeedUpScale;
-        m_fSuperSpeedUpScale = SuperSpeedUpScale;
-    }
-
-    void Camera::CalculateSmoothMovement(float deltaTime, glm::vec3& currentAxis, glm::vec3& desiredAxis) const 
+    // Smoothing helpers
+    void Camera::CalculateSmoothMovement(float deltaTime, glm::vec3& currentAxis, glm::vec3 desiredAxis) const 
     {
         float lerp = 1.0f - glm::exp(-m_fResponsiveness * deltaTime);
         // To lerp two float values, we use this formula of b - a, b being the bigger value and a the smaller one, 
         // then use use lerp so we arrive at b in a more controller manner
         currentAxis = glm::mix(currentAxis, desiredAxis, lerp);
     }
+    void Camera::CalculateSmoothRotation(float deltaTime, float& currentAngle, float desiredAngle) const {
+        float lerp = 1.0f - glm::exp(-m_fResponsiveness * deltaTime);
+        float distance = (desiredAngle - currentAngle) * lerp;
+        currentAngle += distance;
+    }
 
-    bool Camera::Initialize() { 
-    try
+    #pragma endregion
+
+    #pragma region Camera Zoom
+
+    // Zoom
+    void Camera::UpdateZoom(float ElapsedTime) {
+        if (ElapsedTime <= 0.0f) return;
+
+        // Exact critically damped spring: same motion at any frame rate.
+        const float omega = 2.0f / glm::max(m_ProjAttribs.smoothTime, 0.0001f);
+        const float change = m_zoom - m_target;
+        const float temp = (m_velocity + omega * change) * ElapsedTime;
+        const float decay = glm::exp(-omega * ElapsedTime);
+
+        m_velocity = (m_velocity - omega * temp) * decay;
+        m_zoom = m_target + (change + temp) * decay;
+
+        // Settle once the remaining motion is invisible.
+        if (glm::abs(m_zoom - m_target) < 0.0001f && glm::abs(m_velocity) < 0.001f)
         {
-            SetPos(glm::vec3(4.0f, 3.0f, 4.0f));
-            SetLookAt(glm::vec3(0.0f));
-
-            SetRotationSpeed(0.005f);
-            SetMoveSpeed(3.15f);
-            SetSpeedUpScales(5.f, 10.f);
-
-            return true;
+            m_zoom = m_target;
+            m_velocity = 0.0f;
         }
-        catch(const std::exception& e){
-            std::cerr << "Failed to initialize camera: "
-                      << e.what() << std::endl;
-            return false;
-        }
- }
+    }
+    float Camera::fov() const { 
+        const float tangent = halfTan(m_ProjAttribs.FOV) * glm::exp(-m_zoom);
+    return glm::degrees(2.0f * glm::atan(tangent)); 
+    }
 
+    float Camera::zoomForFov(float fovDegrees) const {  
+        return glm::log(halfTan(m_ProjAttribs.FOV) / halfTan(fovDegrees)); 
+    }
 
+    float Camera::sensitivityScale() const { return glm::clamp(glm::exp(-m_zoom), m_ProjAttribs.minSensitivity, 1.0f); }
+
+    void Camera::OnScroll(float scrollY) {
+        if (glm::abs(scrollY) <= m_ProjAttribs.scrollDeadzone) return;
+       
+        m_target = glm::clamp(m_target + scrollY * m_ProjAttribs.zoomPerStep,
+                            zoomForFov(m_ProjAttribs.maxFOV),
+                            zoomForFov(m_ProjAttribs.minFOV));
+    }
+
+    #pragma endregion
 }
