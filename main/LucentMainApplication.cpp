@@ -13,7 +13,7 @@ namespace LucentCore
         if (!commandLine.ProcessCommandLine(argc, argv, DevType ))
             return -1;
 
-        Diligent::String title("Lucent Core");
+        Diligent::String title("GRACE Engine");
         switch (DevType)
         {
             case Diligent::RENDER_DEVICE_TYPE_D3D12:  title.append(" (D3D12)"); break;
