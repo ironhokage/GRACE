@@ -53,15 +53,6 @@ The current CMake configuration links Vulkan on Linux, Direct3D 12 on Windows, a
 
 The core dependencies other than GLFW are kept under `thirdparty/`.
 
-### Windows quick setup
-
-On Windows, you can run the included PowerShell script from the repository root to verify or install missing dependencies (`CMake`, `Python 3`, and Visual Studio C++ Build Tools with ATL) and generate the initial build configuration:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\scripts\setup-windows.ps1
-```
-
 ### Configure and compile
 
 From the repository root:
@@ -78,10 +69,10 @@ Run the executable with the backend supported by your build. The executable targ
 ./build/GRACE --mode VK
 
 # Windows (Direct3D 12)
-.\build\LucentCore.exe --mode D3D12
+.\build\GRACE.exe --mode D3D12
 ```
 
-The executable location can differ for multi-configuration generators (such as `.\build\Release\LucentCore.exe` when using the Visual Studio generator instead of Ninja). Consult the CMake output if it is not at the example path.
+The executable location can differ for multi-configuration generators (such as `.\build\Release\GRACE.exe` when using the Visual Studio generator instead of Ninja). Consult the CMake output if it is not at the example path.
 
 If CMake cannot locate a system GLFW installation, it will automatically fetch and build GLFW 3.4 via `FetchContent`, or you can point it to an existing package through `CMAKE_PREFIX_PATH`.
 
@@ -91,7 +82,6 @@ If CMake cannot locate a system GLFW installation, it will automatically fetch a
 | --- | --- |
 | `engine/` | Engine systems and rendering implementation |
 | `main/` | Application entry point and main-loop orchestration |
-| `scripts/` | Platform setup and developer helper scripts |
 | `thirdparty/` | Vendored third-party dependencies and their license files |
 | `development/` | Learning notes, research, experiments, architecture, decisions, and system documentation |
 
