@@ -1,6 +1,6 @@
 # Examples
 
-This area is for small, focused examples showing how LucentCore systems are used.
+This area is for small, focused examples showing how GRACE systems are used.
 
 - [Diligent Core notes](libraries/diligent-core.md): a starting point for understanding the rendering abstraction used by the engine.
 
