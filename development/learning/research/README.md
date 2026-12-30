@@ -1,6 +1,6 @@
 # Research
 
-Research records investigations that may influence LucentCore. This includes reading papers, studying other engines, comparing APIs, and understanding algorithms before deciding whether or how to implement them.
+Research records investigations that may influence GRACE. This includes reading papers, studying other engines, comparing APIs, and understanding algorithms before deciding whether or how to implement them.
 
 ## Research workflow
 
