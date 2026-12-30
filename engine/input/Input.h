@@ -71,7 +71,7 @@ namespace LucentCore
         void OnMouseEvent(glm::vec2 pos);
         /** @return The latest cursor position and wheel state. */
         const MouseState& GetMouseState() { return m_MouseState; }
-        void SetScrolWheelState(glm::vec2 wheelData) { m_MouseState.WheelDelta = wheelData; }
+        void SetScrolWheelState(glm::vec2 wheelData) { m_MouseState.WheelDelta += wheelData; }
     
         /** Dispatches queued key events and advances pressed keys to Repeat. */
         void Update();
