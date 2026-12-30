@@ -83,6 +83,7 @@ namespace LucentCore
 
         if(m_Window == nullptr) {
             LOG_ERROR_MESSAGE("FAILED TO INITIALIZE WINDOW");
+            glfwTerminate();
             return false;
         }
 
@@ -192,6 +193,6 @@ namespace LucentCore
     }
 
     bool Window::ShouldClose() const {
-        return glfwWindowShouldClose(m_Window) == GLFW_TRUE;
+        return m_Window == nullptr || glfwWindowShouldClose(m_Window) == GLFW_TRUE;
     }
 }
