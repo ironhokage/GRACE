@@ -1,6 +1,6 @@
 # Notes
 
-Notes are explanations of concepts and discoveries made while learning or implementing LucentCore. They should be understandable on their own and link to source files when an implementation detail matters.
+Notes are explanations of concepts and discoveries made while learning or implementing GRACE. They should be understandable on their own and link to source files when an implementation detail matters.
 
 ## Categories
 
