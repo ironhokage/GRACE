@@ -73,6 +73,8 @@ void LucentCore::SceneRenderer::CreatePipelineState() {
 
 
     m_pPSO = GetMeshBuilder().CreatePipelineState(m_GraphicsDevice, CreateInfo);
+    if (!m_pPSO)
+        throw std::runtime_error("Failed to create the mesh graphics pipeline state.");
 
     CreateUniformBuffer(
         m_GraphicsDevice.GetDevice(),
@@ -83,13 +85,19 @@ void LucentCore::SceneRenderer::CreatePipelineState() {
         Diligent::BIND_UNIFORM_BUFFER,
         Diligent::CPU_ACCESS_NONE);
 
-    m_pPSO->GetStaticVariableByName(
-        Diligent::SHADER_TYPE_VERTEX,
-        "Constants")->Set(m_VSConstants);
+    auto* ConstantsVariable = m_pPSO->GetStaticVariableByName(
+        Diligent::SHADER_TYPE_VERTEX, "Constants");
+    if (ConstantsVariable == nullptr || !m_VSConstants)
+        throw std::runtime_error("Failed to create or bind the vertex shader constants buffer.");
+    ConstantsVariable->Set(m_VSConstants);
 
     m_pPSO->CreateShaderResourceBinding(&m_pSRB, true);
+    if (!m_pSRB)
+        throw std::runtime_error("Failed to create shader resource binding.");
 
     CreateInstanceBuffer();
+    if (!m_InstanceBuffer)
+        throw std::runtime_error("Failed to create the instance buffer.");
 }
 
 void LucentCore::SceneRenderer::CreateInstanceBuffer()
@@ -255,10 +263,12 @@ bool LucentCore::SceneRenderer::InitializeRenderPipeline() {
                 Diligent::SHADER_TYPE_PIXEL,
                 "g_Texture");
 
-        if (TextureVariable == nullptr)
-            std::cerr << "g_Texture shader variable was not found\n";
-        else
-            TextureVariable->Set(m_Texture.GetTextureView());
+        if (TextureVariable == nullptr || m_Texture.GetTextureView() == nullptr)
+        {
+            std::cerr << "Failed to bind the texture array to g_Texture." << std::endl;
+            return false;
+        }
+        TextureVariable->Set(m_Texture.GetTextureView());
 
         return true;
 
