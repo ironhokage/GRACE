@@ -38,7 +38,7 @@ void GRACE::Texture::LoadTexture()
             // then we are using the int variable tex to give an number to each texture (0, 1, 2, etc), 
             // and finally we put the ".png" suffix
             FileNameSS << "/DGLogo" << tex << ".png";
-            const auto FileName = std::string{LUCENT_TEXTURE_DIR} + FileNameSS.str();
+            const auto FileName = std::string{GRACE_TEXTURE_DIR} + FileNameSS.str();
             Diligent::TextureLoadInfo LoadInfo;
             LoadInfo.IsSRGB = true;
 

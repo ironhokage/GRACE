@@ -180,17 +180,8 @@ namespace GRACE
         m_ProjAttribs.FarClipPlane = FarClipPlane;
         m_ProjAttribs.AspectRatio = AspectRatio;
         m_ProjAttribs.FOV = glm::degrees(FOV);
-<<<<<<< HEAD
-
-        m_ProjAttribs.PreTransform  = SrfPreTransform;
-
-       m_ProjMatrix = glm::perspectiveLH_ZO(
-        glm::radians(fov()), AspectRatio, NearClipPlane, FarClipPlane);
-=======
         m_ProjAttribs.PreTransform = SrfPreTransform;
         m_ProjMatrix = glm::perspectiveLH_ZO(glm::radians(fov()), AspectRatio, NearClipPlane, FarClipPlane);
-
->>>>>>> aed849c09302ecc49aecf4dcab083f7fb64a4103
     }
 
     // Smoothing helpers

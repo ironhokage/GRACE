@@ -56,11 +56,11 @@ void GRACE::SceneRenderer::CreatePipelineState() {
 
     const std::string VSFilePath =
         m_Shader.ReadShaderSource(
-        std::string{LUCENT_SHADER_DIR} + "/coreVertexShader.vsh");
+        std::string{GRACE_SHADER_DIR} + "/coreVertexShader.vsh");
 
     const std::string PSFilePath =
         m_Shader.ReadShaderSource(
-        std::string{LUCENT_SHADER_DIR} + "/corePixelShader.psh");
+        std::string{GRACE_SHADER_DIR} + "/corePixelShader.psh");
 
     CreateInfo.pDevice = m_GraphicsDevice.GetDevice();
     CreateInfo.RTVFormat = m_GraphicsDevice.GetSwapChain()->GetDesc().ColorBufferFormat;
