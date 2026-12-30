@@ -11,7 +11,7 @@ The long-term rendering direction is ray-tracing-first, with rasterization retai
 
 GRACE is at an early stage. The current codebase is a foundation under active development, not a production-ready engine. Interfaces, architecture, and feature coverage are not yet stable. Existing implementation should not be confused with the broader long-term vision.
 
-> **Repository transition:** this repository and parts of its source code still use the legacy name `LucentCore`. The GitHub repository URL, C++ namespace, executable name, and internal identifiers have not yet been renamed. The project is now branded as GRACE.
+> **Repository transition:** this repository and parts of its source code still use the legacy name `LucentCore`. The GitHub repository URL, C++ namespace, and several internal identifiers still use the legacy name. The project is now branded as GRACE.
 
 ## Current foundations
 
@@ -71,11 +71,11 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
 
-Run the executable with the backend supported by your build. The current executable still uses its legacy name:
+Run the executable with the backend supported by your build. The executable target is now named `GRACE`:
 
 ```sh
 # Linux (Vulkan)
-./build/LucentCore --mode VK
+./build/GRACE --mode VK
 
 # Windows (Direct3D 12)
 .\build\LucentCore.exe --mode D3D12
