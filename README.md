@@ -152,13 +152,13 @@ Run the executable with the backend supported by your build:
 ./build/GRACE --mode VK
 
 # Windows (Direct3D 12)
-.\\build\\GRACE.exe --mode D3D12
+.\build\GRACE.exe --mode D3D12
 
 # macOS (Metal)
 ./build/GRACE --mode MTL
 ```
 
-The executable location can differ for multi-configuration generators (for example, `.\\build\\Release\\GRACE.exe` with the Visual Studio generator). Consult the CMake output if it is not at the example path.
+The executable location can differ for multi-configuration generators (for example, `.\build\Release\GRACE.exe` with the Visual Studio generator). Consult the CMake output if it is not at the example path.
 
 If CMake cannot locate a system GLFW installation, it fetches and builds GLFW 3.4 through FetchContent. You can also point CMake to an existing package through `CMAKE_PREFIX_PATH`.
 
