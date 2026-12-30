@@ -1,5 +1,5 @@
-PROJECT_NAME           = "LucentCore"
-PROJECT_BRIEF          = "Lucent Engine API Reference"
+PROJECT_NAME           = "GRACE Engine"
+PROJECT_BRIEF          = "Graphics Ray-Tracing Architecture for Computer Entertainment"
 OUTPUT_DIRECTORY       = docs/api
 INPUT                  = README.md engine main
 FILE_PATTERNS          = *.h *.hpp *.cpp *.mm *.md
