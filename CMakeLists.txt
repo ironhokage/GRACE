@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.2)
-project(LucentCore)
+project(GRACE)
 
 set(LUCENT_CORE_VERSION "0.01")
 set(PROJECT_VERSION "${LUCENT_CORE_VERSION}")
@@ -25,7 +25,7 @@ set(DILIGENT_USE_HLSL ON CACHE BOOL "Enable HLSL support" FORCE)
 set(ENABLE_HLSL ON CACHE BOOL "" FORCE)
 set(DILIGENT_NO_RADIENT ON CACHE BOOL "Do not build Radient" FORCE)
 
-# LucentCore does not currently use Jolt's optional GPU ComputeSystem backends.
+# GRACE does not currently use Jolt's optional GPU ComputeSystem backends.
 # Keep Jolt's standard physics library and CPU ComputeSystem backend, but avoid
 # requiring DXC/Vulkan SDK/Metal shader tooling for unused GPU backends.
 set(JPH_USE_DX12 OFF CACHE BOOL "Disable Jolt DirectX 12 compute backend" FORCE)
@@ -73,7 +73,7 @@ if(NOT glfw3_FOUND)
     FetchContent_MakeAvailable(glfw)
 endif()
 
-add_executable(LucentCore
+add_executable(GRACE
         main/LucentMainApplication.cpp
         main/LucentMainApplication.h
         engine/commands/CommandLine.cpp
@@ -103,10 +103,10 @@ add_executable(LucentCore
 
 if(APPLE)
     enable_language(OBJCXX)
-    target_sources(LucentCore PRIVATE engine/MacOSMetalHelper.mm)
+    target_sources(GRACE PRIVATE engine/MacOSMetalHelper.mm)
 endif()
 
-target_link_libraries(LucentCore PRIVATE
+target_link_libraries(GRACE PRIVATE
         Jolt
         glfw
         glm::glm
@@ -127,7 +127,7 @@ configure_file(
         "${LUCENT_SHADER_OUTPUT_DIR}/corePixelShader.psh"
         COPYONLY)
 file(TO_CMAKE_PATH "${LUCENT_SHADER_OUTPUT_DIR}" LUCENT_SHADER_OUTPUT_DIR)
-target_compile_definitions(LucentCore PRIVATE
+target_compile_definitions(GRACE PRIVATE
         LUCENT_SHADER_DIR="${LUCENT_SHADER_OUTPUT_DIR}")
 
 set(LUCENT_TEXTURE_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/engine/texture")
@@ -149,10 +149,10 @@ configure_file(
         "${LUCENT_TEXTURE_OUTPUT_DIR}/DGLogo3.png"
         COPYONLY)
 file(TO_CMAKE_PATH "${LUCENT_TEXTURE_OUTPUT_DIR}" LUCENT_TEXTURE_OUTPUT_DIR)
-target_compile_definitions(LucentCore PRIVATE
+target_compile_definitions(GRACE PRIVATE
         LUCENT_TEXTURE_DIR="${LUCENT_TEXTURE_OUTPUT_DIR}")
 
-target_include_directories(LucentCore PRIVATE
+target_include_directories(GRACE PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/graphics
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/window
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/input
@@ -170,28 +170,28 @@ target_include_directories(LucentCore PRIVATE
 )
 
 if(WIN32)
-    target_compile_definitions(LucentCore PRIVATE
+    target_compile_definitions(GRACE PRIVATE
             NOMINMAX
             WIN32_LEAN_AND_MEAN
     )
-    target_link_libraries(LucentCore PRIVATE
+    target_link_libraries(GRACE PRIVATE
             Diligent-Win32Platform
             Diligent-GraphicsEngineD3D12-shared
     )
-    # Copy GraphicsEngineD3D12 DLL next to LucentCore.exe on build
-    add_custom_command(TARGET LucentCore POST_BUILD
+    # Copy GraphicsEngineD3D12 DLL next to GRACE.exe on build
+    add_custom_command(TARGET GRACE POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
         $<TARGET_FILE:Diligent-GraphicsEngineD3D12-shared>
-        $<TARGET_FILE_DIR:LucentCore>
+        $<TARGET_FILE_DIR:GRACE>
     )
 
 elseif(UNIX AND NOT APPLE)
-    target_link_libraries(LucentCore PRIVATE
+    target_link_libraries(GRACE PRIVATE
             Diligent-LinuxPlatform
             Diligent-GraphicsEngineVk-shared
     )
 elseif(APPLE)
-    target_link_libraries(LucentCore PRIVATE
+    target_link_libraries(GRACE PRIVATE
             Diligent-OSXPlatform
             Diligent-GraphicsEngineMetal-shared
     )
