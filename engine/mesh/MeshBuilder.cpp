@@ -179,10 +179,14 @@ Diligent::RefCntAutoPtr<Diligent::IPipelineState> LucentCore::MeshBuilder::Creat
         ShaderCI.EntryPoint = "main";                            //
         ShaderCI.Desc.Name = "Mesh vertex shader";               //
         ShaderCI.Source = CreateInfo.VSFilePath;                       //
-        graphicsDevice.GetDevice()->CreateShader(ShaderCI, &pVS); //
+        graphicsDevice.GetDevice()->CreateShader(ShaderCI, &pVS);
+    }
+    if (!pVS)
+    {
+        std::cerr << "Failed to create mesh vertex shader." << std::endl;
+        return {};
     }
 
-    //
     Diligent::RefCntAutoPtr<Diligent::IShader> pPS;
     {
         ShaderCI.Desc.ShaderType = Diligent::SHADER_TYPE_PIXEL;
@@ -190,6 +194,11 @@ Diligent::RefCntAutoPtr<Diligent::IPipelineState> LucentCore::MeshBuilder::Creat
         ShaderCI.Desc.Name = "Mesh pixel shader";
         ShaderCI.Source = CreateInfo.PSFilePath;
         graphicsDevice.GetDevice()->CreateShader(ShaderCI, &pPS);
+    }
+    if (!pPS)
+    {
+        std::cerr << "Failed to create mesh pixel shader." << std::endl;
+        return {};
     }
 
     PSOCreateInfo.GraphicsPipeline.InputLayout.LayoutElements =
