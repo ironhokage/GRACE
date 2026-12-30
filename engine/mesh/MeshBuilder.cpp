@@ -1,5 +1,7 @@
 #include "MeshBuilder.h" 
 #include "RasterizerState.h"
+#include <algorithm>
+#include <limits>
 
 bool LucentCore::MeshBuilder::InitializeMesh(GraphicsDevice &graphicsDevice, 
     const MeshData &meshData){
@@ -13,7 +15,10 @@ bool LucentCore::MeshBuilder::InitializeMesh(GraphicsDevice &graphicsDevice,
 
     if (graphicsDevice.GetDevice() == nullptr ||
         meshData.Vertices.empty() ||
-        meshData.Indices.empty())
+        meshData.Indices.empty() ||
+        meshData.Indices.size() > std::numeric_limits<Diligent::Uint32>::max() ||
+        meshData.Indices.size() % 3 != 0 ||
+        std::any_of(meshData.Indices.begin(), meshData.Indices.end(), [&meshData](Diligent::Uint32 index) { return index >= meshData.Vertices.size(); }))
     {
         std::cerr << "Failed to initialize mesh: missing graphics device or mesh data"
                   << std::endl;
@@ -115,6 +120,12 @@ void LucentCore::MeshBuilder::CreateIndexBuffer(GraphicsDevice &graphicsDevice,
 }
 Diligent::RefCntAutoPtr<Diligent::IPipelineState> LucentCore::MeshBuilder::CreatePipelineState(GraphicsDevice& graphicsDevice, const CreatePSOInfo& CreateInfo) {
     //
+    if (graphicsDevice.GetDevice() == nullptr || CreateInfo.pDevice == nullptr || CreateInfo.VSFilePath == nullptr || CreateInfo.PSFilePath == nullptr)
+    {
+        std::cerr << "Cannot create mesh pipeline: required device or shader input is missing." << std::endl;
+        return {};
+    }
+
     Diligent::GraphicsPipelineStateCreateInfo PSOCreateInfo;
 
     //
@@ -218,6 +229,6 @@ Diligent::RefCntAutoPtr<Diligent::IPipelineState> LucentCore::MeshBuilder::Creat
     PSOCreateInfo.PSODesc.ResourceLayout.NumImmutableSamplers = _countof(ImtblSamplers);
 
     Diligent::RefCntAutoPtr<Diligent::IPipelineState> pPSO;
-    CreateInfo.pDevice->CreateGraphicsPipelineState(PSOCreateInfo, &pPSO);
+    graphicsDevice.GetDevice()->CreateGraphicsPipelineState(PSOCreateInfo, &pPSO);
     return pPSO;
 }
