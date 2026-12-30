@@ -11,8 +11,6 @@ The long-term rendering direction is **ray-tracing-first**, while retaining rast
 
 GRACE is in an early stage of development. The current repository contains a working foundation and a small rendering demonstration, not a production-ready engine. Architecture, APIs, and feature coverage are expected to evolve.
 
-> **Repository transition:** the project is branded as GRACE, but the GitHub repository URL, C++ namespace, source filenames, and several internal identifiers still use the legacy name `GRACE`. These legacy identifiers have not all been renamed.
-
 ## What is implemented
 
 The following describes the code currently present in the repository. It distinguishes working foundations from features that are only planned.
