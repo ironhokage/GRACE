@@ -1,4 +1,4 @@
-PROJECT_NAME           = "GRACE Engine"
+PROJECT_NAME           = "GRACE"
 PROJECT_BRIEF          = "Graphics Ray-Tracing Architecture for Computer Entertainment"
 OUTPUT_DIRECTORY       = docs/api
 INPUT                  = README.md engine main

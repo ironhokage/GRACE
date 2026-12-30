@@ -1,4 +1,4 @@
-# GRACE Engine
+# GRACE
 
 **GRACE — Graphics Ray-Tracing Architecture for Computer Entertainment**
 
