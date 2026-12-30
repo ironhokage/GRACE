@@ -12,7 +12,7 @@ What problem would this feature solve?
 
 ## Proposed behavior
 
-Describe what you would like LucentCore to do.
+Describe what you would like GRACE to do.
 
 ## Alternatives considered
 
