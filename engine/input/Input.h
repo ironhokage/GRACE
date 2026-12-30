@@ -15,7 +15,7 @@ namespace LucentCore
         glm::float32        PosX   = -1;
         /** Cursor y coordinate; initialized to -1 until received. */
         glm::float32        PosY   = -1;
-        /** Reserved for wheel input; currently remains zero. */
+        /** Accumulated scroll offsets since the previous ClearState call. */
         glm::vec2        WheelDelta = {0.0f, 0.0f};
     };
 
