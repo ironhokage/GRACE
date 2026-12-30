@@ -1,15 +1,19 @@
-# Including the `<array>` Header
+In Windows builds, you must explicitly include the C++ `<array>` header in the source file. This is especially important for MSVC, which may not expose `std::array`.
 
-I ran into this while building GRACE on Windows with MSVC. The compiler reported that `std::array` was undefined, even though the code worked in another build environment.
-
-The fix was to include the standard header that declares `std::array`:
+For example, `BasicMeshPrimitives.cpp` should include:
 
 ```cpp
+#include "BasicMeshPrimitives.h"
+#include "BasicTypes.h"
+#include "MeshData.h"
+
+#include "glm/ext/vector_float3.hpp"
+
 #include <array>
 #include <vector>
 ```
 
-For example, the source file that declares the face normals should include `<array>` directly:
+You can then define and use `std::array` normally:
 
 ```cpp
 static constexpr std::array<glm::vec3, NumFaces> FaceNormals{
@@ -22,35 +26,34 @@ static constexpr std::array<glm::vec3, NumFaces> FaceNormals{
 };
 ```
 
-Without the header, MSVC reported errors similar to:
+Without `<array>`, MSVC reports errors similar to:
 
 ```text
+GRACE\engine\geometry\BasicMeshPrimitives.cpp(68):
 error C2027: use of undefined type 'std::array<glm::vec3,6>'
-error C2676: binary '[': 'const std::array<glm::vec3,6>' does not define this operator
 ```
 
-The second error is a consequence of the first one: the compiler does not have the complete definition of `std::array`, so it cannot use its subscript operator.
+Its follow-up error:
 
-## Why this happened
+```text
+error C2676: binary '[': 'const std::array<glm::vec3,6>'
+does not define this operator
+```
 
-The problem is not specific to Windows 11 or to MSVC. `std::array` is part of the C++ standard library, and its declaration is provided by `<array>`. A source file must include the header for every standard-library feature it uses directly.
+appears because the compiler never received a complete definition of `std::array`.
 
-Another compiler or a different set of included headers might accidentally make `std::array` visible through an indirect include. That is not something the code should rely on. If a file uses `std::array`, it should include `<array>` itself.
-
-## Header style
-
-I use angle brackets for standard-library headers:
+Prefer standard library angle brackets for standard headers:
 
 ```cpp
 #include <array>
 #include <vector>
 ```
 
-Project headers are normally included with quotes:
+Project and third-party headers should keep their existing quoting style:
 
 ```cpp
 #include "BasicMeshPrimitives.h"
-#include "MeshData.h"
+#include "glm/ext/vector_float3.hpp"
 ```
 
-The important part is not the Windows version; it is making each source file include what it actually uses.
+This behavior is not strictly limited to Windows 11, although, this specific error was only observed on a Windows build. C++ headers must include every standard header they use directly. The Linux toolchain may happen to provide the same type indirectly, while MSVC correctly requires the explicit `<array>` include.

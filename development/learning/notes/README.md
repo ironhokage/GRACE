@@ -1,11 +1,11 @@
 # Notes
 
-These are my notes from learning C++, graphics programming, and the things I run into while working on GRACE. I want each note to explain the idea in a way that I can come back to later and still understand it.
+Notes are explanations of concepts and discoveries made while learning or implementing GRACE. They should be understandable on their own and link to source files when an implementation detail matters.
 
 ## Categories
 
-- [C++](cpp/): language features and standard-library tools.
-- [Graphics](graphics/): geometry, vertices, indices, buffers, and rendering.
-- [Troubleshooting](troubleshooting/): errors I encountered, what caused them, and how I fixed them.
+- [C++](cpp/): language and standard-library concepts.
+- [Graphics](graphics/): geometry, buffers, rendering, and GPU-related concepts.
+- [Troubleshooting](troubleshooting/): errors, symptoms, investigations, and resolutions.
 
-I try to keep the explanation practical: what something does, why it matters, and a small example. When a note describes how GRACE currently works, I should link it to the relevant source file because the implementation can change.
+Prefer a small concrete example, explain unfamiliar terms, and identify assumptions. Add a date or implementation reference when the information is likely to change. Historical troubleshooting notes should say whether the cause and resolution are confirmed.
