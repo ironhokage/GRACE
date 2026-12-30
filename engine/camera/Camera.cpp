@@ -116,26 +116,34 @@ namespace LucentCore
     {
         return glm::mat4
         {
-            m_ReferenceRightAxis.x, m_ReferenceUpAxis.x, m_ReferenceAheadAxis.x, 0,
-            m_ReferenceRightAxis.y, m_ReferenceUpAxis.y, m_ReferenceAheadAxis.y, 0,
-            m_ReferenceRightAxis.z, m_ReferenceUpAxis.z, m_ReferenceAheadAxis.z, 0,
-                                0,                   0,                      0, 1
+            m_ReferenceRightAxis.x, m_ReferenceRightAxis.y, m_ReferenceRightAxis.z, 0,
+            m_ReferenceUpAxis.x, m_ReferenceUpAxis.y, m_ReferenceUpAxis.z, 0,
+            m_ReferenceAheadAxis.x, m_ReferenceAheadAxis.y, m_ReferenceAheadAxis.z, 0,
+            0, 0, 0, 1
         };
     }
 
     void Camera::SetReferenceAxes(const glm::vec3 &ReferenceRightAxis, const glm::vec3 &ReferenceUpAxis, bool IsRightHanded)
     {
-        m_ReferenceRightAxis = normalize(ReferenceRightAxis);
+        constexpr float Epsilon = 1e-5f;
+        if (length(ReferenceRightAxis) < Epsilon)
+        {
+            LOG_WARNING_MESSAGE("Reference right axis must be non-zero; keeping the previous camera axes.");
+            return;
+        }
+
+        const glm::vec3 normalizedRight = normalize(ReferenceRightAxis);
+        const glm::vec3 orthogonalUp = ReferenceUpAxis - dot(ReferenceUpAxis, normalizedRight) * normalizedRight;
+        if (length(orthogonalUp) < Epsilon)
+        {
+            LOG_WARNING_MESSAGE("Reference right and up axes must not be collinear; keeping the previous camera axes.");
+            return;
+        }
+
+        m_ReferenceRightAxis = normalizedRight;
         m_ReferenceUpAxis = ReferenceUpAxis - dot(ReferenceUpAxis, m_ReferenceRightAxis) * m_ReferenceRightAxis;
 
         auto UpLength = length(m_ReferenceUpAxis);
-        constexpr float Epsilon = 1e-5f;
-
-        if(UpLength < Epsilon)
-        {
-            UpLength = Epsilon;
-            LOG_WARNING_MESSAGE("Right and Up axes are collinear");
-        }
         m_ReferenceUpAxis /= UpLength;
 
         m_fHandness = IsRightHanded ? 1.0f : -1.0f;
@@ -196,6 +204,11 @@ namespace LucentCore
     #pragma region Camera Zoom
 
     // Zoom
+    void Camera::Reset()
+    {
+        m_target = 0.0f;
+    }
+
     void Camera::UpdateZoom(float ElapsedTime) {
         if (ElapsedTime <= 0.0f) return;
 
