@@ -32,6 +32,11 @@
                 {
                     // Load the dll and get the factory
                     Diligent::IEngineFactoryD3D12* pFactoryD3D12 = Diligent::LoadAndGetEngineFactoryD3D12();
+                    if (pFactoryD3D12 == nullptr)
+                    {
+                        std::cerr << "Failed to load the Direct3D 12 engine factory." << std::endl;
+                        return false;
+                    }
 
                     Diligent::EngineD3D12CreateInfo EngineCI;
                     pFactoryD3D12->CreateDeviceAndContextsD3D12(EngineCI, &m_pDevice, &m_pImmediateContext);
@@ -45,6 +50,11 @@
                 case Diligent::RENDER_DEVICE_TYPE_VULKAN:
                 {
                     Diligent::IEngineFactoryVk* pFactoryVK = Diligent::LoadAndGetEngineFactoryVk();
+                    if (pFactoryVK == nullptr)
+                    {
+                        std::cerr << "Failed to load the Vulkan engine factory." << std::endl;
+                        return false;
+                    }
 
                     Diligent::EngineVkCreateInfo EngineCI;
                     pFactoryVK -> CreateDeviceAndContextsVk(EngineCI, &m_pDevice, &m_pImmediateContext);
@@ -58,6 +68,11 @@
                 case Diligent::RENDER_DEVICE_TYPE_METAL:
                 {
                     Diligent::IEngineFactoryMtl* pFactoryMTL = Diligent::GetEngineFactoryMtl();
+                    if (pFactoryMTL == nullptr)
+                    {
+                        std::cerr << "Failed to load the Metal engine factory." << std::endl;
+                        return false;
+                    }
 
                     Diligent::EngineMtlCreateInfo EngineCI;
                     pFactoryMTL->CreateDeviceAndContextsMtl(EngineCI, &m_pDevice, &m_pImmediateContext);
@@ -72,6 +87,12 @@
                     break;
             }
 
+            if (!m_pDevice || !m_pImmediateContext || !m_pSwapChain)
+            {
+                std::cerr << "Graphics backend initialization did not create all required objects." << std::endl;
+                Shutdown();
+                return false;
+            }
             return true;
     }
 
