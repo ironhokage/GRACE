@@ -1,6 +1,6 @@
 # Project Engineering
 
-This section documents how LucentCore is designed and how its systems fit together. These pages describe the project, rather than teaching every underlying concept from first principles.
+This section documents how GRACE is designed and how its systems fit together. GRACE is game-first: architecture and subsystem decisions should serve game development and the rendering, content, and tooling workflows games need. These pages describe the project, rather than teaching every underlying concept from first principles.
 
 - [Architecture](architecture/README.md): current structure and subsystem boundaries.
 - [Decisions](decisions/README.md): significant choices, alternatives, and rationale.
