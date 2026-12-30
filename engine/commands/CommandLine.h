@@ -2,7 +2,7 @@
 
 #include <RenderDevice.h>
 
-namespace LucentCore
+namespace GRACE
 {
     /** Parses command-line options that select the rendering backend. */
     class CommandLine

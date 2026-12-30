@@ -6,7 +6,7 @@
 #include "glm/glm.hpp"
 #include "DebugUtilities.hpp"
 
-namespace LucentCore
+namespace GRACE
 {
     /** Cursor position and scroll-wheel movement reported by the window system. */
     struct MouseState 

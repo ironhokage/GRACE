@@ -4,7 +4,7 @@
 
 A render device represents the graphics backend and is responsible for creating GPU resources and graphics objects, such as buffers, textures, shaders, and pipeline states.
 
-## LucentCore
+## GRACE
 
 `GraphicsDevice` owns the Diligent `IRenderDevice` and exposes it through `GetDevice()`. It initializes the backend and creates the device, immediate context, and swap chain as one graphics setup operation.
 

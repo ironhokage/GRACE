@@ -45,7 +45,7 @@ extern void* GetNSWindowView(GLFWwindow* wnd);
 #    undef CreateWindow
 #endif
 
-namespace LucentCore
+namespace GRACE
 {
     Window::Window() = default;
 

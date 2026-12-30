@@ -11,7 +11,7 @@
 #include <random>
 #include <vector>
 
-void LucentCore::SceneRenderer::CreatePipelineState() {
+void GRACE::SceneRenderer::CreatePipelineState() {
 
     // LayoutElements is an array that describes the input layout of the vertex buffer. 
     // Each element in the array corresponds to a vertex attribute (position, normal, texture coordinate, etc.) 
@@ -100,7 +100,7 @@ void LucentCore::SceneRenderer::CreatePipelineState() {
         throw std::runtime_error("Failed to create the instance buffer.");
 }
 
-void LucentCore::SceneRenderer::CreateInstanceBuffer()
+void GRACE::SceneRenderer::CreateInstanceBuffer()
 {
     // Create instance data buffer that will store transformation matrices
     Diligent::BufferDesc InstBuffDesc;
@@ -119,7 +119,7 @@ void LucentCore::SceneRenderer::CreateInstanceBuffer()
 
     PopulateInstanceBuffer();
 }
-void LucentCore::SceneRenderer::PopulateInstanceBuffer() 
+void GRACE::SceneRenderer::PopulateInstanceBuffer() 
 {
     const size_t gridSize = static_cast<size_t>(m_GridSize);
     std::vector<InstanceData> Instances(gridSize * gridSize * gridSize);
@@ -188,7 +188,7 @@ void LucentCore::SceneRenderer::PopulateInstanceBuffer()
     m_GraphicsDevice.GetContext()->UpdateBuffer(m_InstanceBuffer, 0, DataSize, Instances.data(), Diligent::RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
 }
 
-void LucentCore::SceneRenderer::Render(float deltaTime) {
+void GRACE::SceneRenderer::Render(float deltaTime) {
         Diligent::ITextureView* pRTV = GetGraphicsDevice().GetSwapChain()->GetCurrentBackBufferRTV();
         Diligent::ITextureView* pDSV = GetGraphicsDevice().GetSwapChain()->GetDepthBufferDSV();
 
@@ -239,7 +239,7 @@ void LucentCore::SceneRenderer::Render(float deltaTime) {
         GetGraphicsDevice().GetSwapChain()->Present();
 }
 
-bool LucentCore::SceneRenderer::InitializeRenderPipeline() { 
+bool GRACE::SceneRenderer::InitializeRenderPipeline() { 
     try 
     {
         // I have added this if statement to check if the mesh initialization is successful. 

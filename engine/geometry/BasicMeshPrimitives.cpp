@@ -8,7 +8,7 @@
 #include <vector>
 
 std::vector<Diligent::Uint32>
-LucentCore::BasicMeshPrimitives::IndicesGenerator(Diligent::Uint32 NumSubdivisions, const Diligent::Uint32 NumFaceVertices, const Diligent::Uint32 NumFaces) {
+GRACE::BasicMeshPrimitives::IndicesGenerator(Diligent::Uint32 NumSubdivisions, const Diligent::Uint32 NumFaceVertices, const Diligent::Uint32 NumFaces) {
     
         std::vector<Diligent::Uint32> MeshIndices;
 
@@ -39,9 +39,9 @@ LucentCore::BasicMeshPrimitives::IndicesGenerator(Diligent::Uint32 NumSubdivisio
 }
 
 #pragma region CreatePlaneImplementation
-    LucentCore::MeshData LucentCore::BasicMeshPrimitives::CreatePlane(Diligent::Int32 NumSubdivisions) {
+    GRACE::MeshData GRACE::BasicMeshPrimitives::CreatePlane(Diligent::Int32 NumSubdivisions) {
 
-    std::vector<LucentCore::Vertex> PlaneVerts;
+    std::vector<GRACE::Vertex> PlaneVerts;
     glm::vec3 Pos(0.0f);
 
     for (int y = 0; y <= NumSubdivisions; y++)
@@ -59,7 +59,7 @@ LucentCore::BasicMeshPrimitives::IndicesGenerator(Diligent::Uint32 NumSubdivisio
 
             Pos = {XPos, YPos, 0.0f};
             
-            LucentCore::Vertex vert{
+            GRACE::Vertex vert{
                 Pos, // Position
                 glm::vec2{NormalU, NormalV}, // TexCoord
                 {0.0f, 0.0f, -1.0f}   // Normal
@@ -94,8 +94,8 @@ LucentCore::BasicMeshPrimitives::IndicesGenerator(Diligent::Uint32 NumSubdivisio
 #pragma endregion CreatePlaneImplementation
 
 #pragma region CreateCubeImplementation
-LucentCore::MeshData
-LucentCore::BasicMeshPrimitives::CreateCube(Diligent::Int32 NumSubdivisions) 
+GRACE::MeshData
+GRACE::BasicMeshPrimitives::CreateCube(Diligent::Int32 NumSubdivisions) 
 {
     const Diligent::Uint32 NumFaceVertices  = (NumSubdivisions + 1) * (NumSubdivisions + 1);
     const Diligent::Uint32 NumFaces         = 6;
@@ -109,7 +109,7 @@ LucentCore::BasicMeshPrimitives::CreateCube(Diligent::Int32 NumSubdivisions)
         glm::vec3{0, 0, -1},
     };
 
-    std::vector<LucentCore::Vertex> CubeVertex;
+    std::vector<GRACE::Vertex> CubeVertex;
     std::vector<Diligent::Uint32> CubeIndices;
     glm::vec3 Pos(0.0f);
 
@@ -137,7 +137,7 @@ LucentCore::BasicMeshPrimitives::CreateCube(Diligent::Int32 NumSubdivisions)
 
                 glm::vec3 Normals = FaceNormals[FaceIndex];
 
-                LucentCore::Vertex CubeVertexData{
+                GRACE::Vertex CubeVertexData{
                     Pos,
                     glm::vec2{NormalU, NormalV},
                     Normals,
@@ -155,13 +155,13 @@ LucentCore::BasicMeshPrimitives::CreateCube(Diligent::Int32 NumSubdivisions)
 #pragma endregion CreateCubeImplementation
 
 #pragma region CreateSphereImplementation
-LucentCore::MeshData 
-LucentCore::BasicMeshPrimitives::CreateSphere(Diligent::Uint32 NumSubdivisions) {
+GRACE::MeshData 
+GRACE::BasicMeshPrimitives::CreateSphere(Diligent::Uint32 NumSubdivisions) {
 
     const Diligent::Uint32 NumFaceVertices  = (NumSubdivisions + 1) * (NumSubdivisions + 1);
     const Diligent::Uint32 NumFaces         = 6;
 
-    std::vector<LucentCore::Vertex> SphereVertex;
+    std::vector<GRACE::Vertex> SphereVertex;
     std::vector<Diligent::Uint32> SphereIndices;
     glm::vec3 Pos(0.0f);
 
@@ -189,7 +189,7 @@ LucentCore::BasicMeshPrimitives::CreateSphere(Diligent::Uint32 NumSubdivisions) 
 
                 Pos = glm::normalize(Pos);
 
-                LucentCore::Vertex SphereVertexData{
+                GRACE::Vertex SphereVertexData{
                     Pos,
                     glm::vec2{NormalU, NormalV},
                     Pos,
@@ -207,15 +207,15 @@ LucentCore::BasicMeshPrimitives::CreateSphere(Diligent::Uint32 NumSubdivisions) 
 #pragma endregion CreateSphereImplementation
 
 #pragma region CreateCylinderImplementation
-LucentCore::MeshData
-LucentCore::BasicMeshPrimitives::CreateCylinder(float radius, float height, Diligent::Uint32 sliceCount) {
+GRACE::MeshData
+GRACE::BasicMeshPrimitives::CreateCylinder(float radius, float height, Diligent::Uint32 sliceCount) {
 
     const Diligent::Uint32 NumFaces  = 2;
     
     glm::vec3 Pos(0.0f);
     glm::vec3 Normals(0.0f);
 
-    std::vector<LucentCore::Vertex> CylinderVertex;
+    std::vector<GRACE::Vertex> CylinderVertex;
     std::vector<Diligent::Uint32> CylinderIndices;
 
    for(Diligent::Uint32 FaceIndex = 0; FaceIndex < NumFaces; ++FaceIndex)
@@ -297,15 +297,15 @@ LucentCore::BasicMeshPrimitives::CreateCylinder(float radius, float height, Dili
 #pragma endregion CreateCylinderImplementation
 
 #pragma region CreateConeImplementation
-LucentCore::MeshData
-LucentCore::BasicMeshPrimitives::CreateCone(float radius, float height,
+GRACE::MeshData
+GRACE::BasicMeshPrimitives::CreateCone(float radius, float height,
                                             Diligent::Uint32 sliceCount) {
     const Diligent::Uint32 NumFaces  = 2;
 
     glm::vec3 Pos(0.0f);
     glm::vec3 Normals(0.0f);
 
-    std::vector<LucentCore::Vertex> CylinderVertex;
+    std::vector<GRACE::Vertex> CylinderVertex;
     std::vector<Diligent::Uint32> CylinderIndices;
 
    for(Diligent::Uint32 FaceIndex = 0; FaceIndex < NumFaces; ++FaceIndex)

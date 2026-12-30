@@ -29,7 +29,7 @@ static constexpr std::array<glm::vec3, NumFaces> FaceNormals{
 Without `<array>`, MSVC reports errors similar to:
 
 ```text
-LucentCore\engine\geometry\BasicMeshPrimitives.cpp(68):
+GRACE\engine\geometry\BasicMeshPrimitives.cpp(68):
 error C2027: use of undefined type 'std::array<glm::vec3,6>'
 ```
 

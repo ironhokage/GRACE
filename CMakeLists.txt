@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 4.2)
 project(GRACE)
 
-set(LUCENT_CORE_VERSION "0.01")
-set(PROJECT_VERSION "${LUCENT_CORE_VERSION}")
+set(GRACE_VERSION "0.01")
+set(PROJECT_VERSION "${GRACE_VERSION}")
 
-option(LUCENT_EDITOR "Enable editor-only features" ON)
-option(LUCENT_DEBUG "Enable debug features" OFF)
+option(GRACE_EDITOR "Enable editor-only features" ON)
+option(GRACE_DEBUG "Enable debug features" OFF)
 
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -46,8 +46,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_WARN_DEPRECATED OFF CACHE BOOL "" FORCE)
 
 configure_file(
-    "${CMAKE_SOURCE_DIR}/engine/confs/Lucent_Config.h.in"
-    "${CMAKE_BINARY_DIR}/generated/Lucent_Config.h"
+    "${CMAKE_SOURCE_DIR}/engine/confs/Grace_Config.h.in"
+    "${CMAKE_BINARY_DIR}/generated/Grace_Config.h"
 )
 
 add_subdirectory(thirdparty/DiligentCore)
@@ -74,8 +74,8 @@ if(NOT glfw3_FOUND)
 endif()
 
 add_executable(GRACE
-        main/LucentMainApplication.cpp
-        main/LucentMainApplication.h
+        main/GraceApplication.cpp
+        main/GraceApplication.h
         engine/commands/CommandLine.cpp
         engine/commands/CommandLine.h
         engine/input/Input.cpp
@@ -116,41 +116,41 @@ target_link_libraries(GRACE PRIVATE
         Diligent-AssetLoader
 )
 
-set(LUCENT_SHADER_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/engine/shaders")
-file(MAKE_DIRECTORY "${LUCENT_SHADER_OUTPUT_DIR}")
+set(GRACE_SHADER_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/engine/shaders")
+file(MAKE_DIRECTORY "${GRACE_SHADER_OUTPUT_DIR}")
 configure_file(
         engine/shaders/coreVertexShader.vsh
-        "${LUCENT_SHADER_OUTPUT_DIR}/coreVertexShader.vsh"
+        "${GRACE_SHADER_OUTPUT_DIR}/coreVertexShader.vsh"
         COPYONLY)
 configure_file(
         engine/shaders/corePixelShader.psh
-        "${LUCENT_SHADER_OUTPUT_DIR}/corePixelShader.psh"
+        "${GRACE_SHADER_OUTPUT_DIR}/corePixelShader.psh"
         COPYONLY)
-file(TO_CMAKE_PATH "${LUCENT_SHADER_OUTPUT_DIR}" LUCENT_SHADER_OUTPUT_DIR)
+file(TO_CMAKE_PATH "${GRACE_SHADER_OUTPUT_DIR}" GRACE_SHADER_OUTPUT_DIR)
 target_compile_definitions(GRACE PRIVATE
-        LUCENT_SHADER_DIR="${LUCENT_SHADER_OUTPUT_DIR}")
+        GRACE_SHADER_DIR="${GRACE_SHADER_OUTPUT_DIR}")
 
-set(LUCENT_TEXTURE_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/engine/texture")
-file(MAKE_DIRECTORY "${LUCENT_TEXTURE_OUTPUT_DIR}")
+set(GRACE_TEXTURE_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/engine/texture")
+file(MAKE_DIRECTORY "${GRACE_TEXTURE_OUTPUT_DIR}")
 configure_file(
         engine/texture/DGLogo0.png
-        "${LUCENT_TEXTURE_OUTPUT_DIR}/DGLogo0.png"
+        "${GRACE_TEXTURE_OUTPUT_DIR}/DGLogo0.png"
         COPYONLY)
 configure_file(
         engine/texture/DGLogo1.png
-        "${LUCENT_TEXTURE_OUTPUT_DIR}/DGLogo1.png"
+        "${GRACE_TEXTURE_OUTPUT_DIR}/DGLogo1.png"
         COPYONLY)
 configure_file(
         engine/texture/DGLogo2.png
-        "${LUCENT_TEXTURE_OUTPUT_DIR}/DGLogo2.png"
+        "${GRACE_TEXTURE_OUTPUT_DIR}/DGLogo2.png"
         COPYONLY)
 configure_file(
         engine/texture/DGLogo3.png
-        "${LUCENT_TEXTURE_OUTPUT_DIR}/DGLogo3.png"
+        "${GRACE_TEXTURE_OUTPUT_DIR}/DGLogo3.png"
         COPYONLY)
-file(TO_CMAKE_PATH "${LUCENT_TEXTURE_OUTPUT_DIR}" LUCENT_TEXTURE_OUTPUT_DIR)
+file(TO_CMAKE_PATH "${GRACE_TEXTURE_OUTPUT_DIR}" GRACE_TEXTURE_OUTPUT_DIR)
 target_compile_definitions(GRACE PRIVATE
-        LUCENT_TEXTURE_DIR="${LUCENT_TEXTURE_OUTPUT_DIR}")
+        GRACE_TEXTURE_DIR="${GRACE_TEXTURE_OUTPUT_DIR}")
 
 target_include_directories(GRACE PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/engine/graphics

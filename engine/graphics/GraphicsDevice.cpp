@@ -15,13 +15,13 @@
     #include "GraphicsDevice.h"
     #include <glm/gtc/matrix_transform.hpp>
 
-        LucentCore::GraphicsDevice::GraphicsDevice() = default;
+        GRACE::GraphicsDevice::GraphicsDevice() = default;
 
-        LucentCore::GraphicsDevice::~GraphicsDevice() {
+        GRACE::GraphicsDevice::~GraphicsDevice() {
             Shutdown();
         }
 
-        bool LucentCore::GraphicsDevice::InitRenderDevice(
+        bool GRACE::GraphicsDevice::InitRenderDevice(
             Diligent::RENDER_DEVICE_TYPE DevType, Diligent::NativeWindow &Window,
             Diligent::SwapChainDesc &SCDesc) {
     
@@ -97,7 +97,7 @@
     }
 
     //
-    void LucentCore::GraphicsDevice::OnResize(int w, int h) {
+    void GRACE::GraphicsDevice::OnResize(int w, int h) {
         if (m_pSwapChain != nullptr && w > 0 && h > 0) {
             const auto width = static_cast<Diligent::Uint32>(w);
             const auto height = static_cast<Diligent::Uint32>(h);
@@ -106,7 +106,7 @@
     }
 
     //
-    void LucentCore::GraphicsDevice::Shutdown() {
+    void GRACE::GraphicsDevice::Shutdown() {
         if (m_pImmediateContext){
             m_pImmediateContext->Flush();
         }

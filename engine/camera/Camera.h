@@ -14,7 +14,7 @@ namespace
     }
 }
 
-namespace LucentCore
+namespace GRACE
 {
     /** First-person camera with configurable movement, orientation, and projection. */
     class Camera 

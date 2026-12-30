@@ -9,7 +9,7 @@
 #include "MeshBuilder.h"
 #include "Shader.h"
 
-namespace LucentCore 
+namespace GRACE 
 {
     struct VSConstants
     {

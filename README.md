@@ -2,8 +2,8 @@
 
 **GRACE — Graphics Ray-Tracing Architecture for Computer Entertainment**
 
-[![Linux Build](https://github.com/ironhokage/LucentCore/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/ironhokage/LucentCore/actions/workflows/linux.yml)
-[![Windows Build](https://github.com/ironhokage/LucentCore/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/ironhokage/LucentCore/actions/workflows/windows.yml)
+[![Linux Build](https://github.com/ironhokage/GRACE/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/ironhokage/GRACE/actions/workflows/linux.yml)
+[![Windows Build](https://github.com/ironhokage/GRACE/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/ironhokage/GRACE/actions/workflows/windows.yml)
 
 GRACE is a **game-first C++ engine project**. Its purpose is to make games. Rendering, editor tools, assets, animation, physics, audio, scripting, profiling, and deployment are priorities because they support game development—not because GRACE is intended to become a general-purpose platform for unrelated domains.
 
@@ -11,7 +11,7 @@ The long-term rendering direction is **ray-tracing-first**, while retaining rast
 
 GRACE is in an early stage of development. The current repository contains a working foundation and a small rendering demonstration, not a production-ready engine. Architecture, APIs, and feature coverage are expected to evolve.
 
-> **Repository transition:** the project is branded as GRACE, but the GitHub repository URL, C++ namespace, source filenames, and several internal identifiers still use the legacy name `LucentCore`. These legacy identifiers have not all been renamed.
+> **Repository transition:** the project is branded as GRACE, but the GitHub repository URL, C++ namespace, source filenames, and several internal identifiers still use the legacy name `GRACE`. These legacy identifiers have not all been renamed.
 
 ## What is implemented
 

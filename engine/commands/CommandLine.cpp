@@ -5,7 +5,7 @@
 #include "../commands/CommandLine.h"
 #include <iostream>
 
-bool LucentCore::CommandLine::ProcessCommandLine(const int argc, const char** argv, Diligent::RENDER_DEVICE_TYPE& DevType)
+bool GRACE::CommandLine::ProcessCommandLine(const int argc, const char** argv, Diligent::RENDER_DEVICE_TYPE& DevType)
 {
 #if PLATFORM_LINUX || PLATFORM_MACOS
 #    define _stricmp strcasecmp

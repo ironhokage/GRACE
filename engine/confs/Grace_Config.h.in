@@ -1,0 +1,6 @@
+#pragma once
+
+#define GRACE_VERSION "${PROJECT_VERSION}"
+
+#cmakedefine01 GRACE_DEBUG
+#cmakedefine01 GRACE_EDITOR

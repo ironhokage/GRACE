@@ -4,7 +4,7 @@
 #include "IMesh.h"
 #include "MeshData.h"
 
-namespace LucentCore
+namespace GRACE
 {
     /**
      * @brief Represents reusable GPU vertex and index buffer data for a mesh.

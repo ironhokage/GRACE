@@ -8,10 +8,10 @@
 #include <sstream>
 #include <vector>
 
-LucentCore::Texture::Texture(GraphicsDevice &device)
+GRACE::Texture::Texture(GraphicsDevice &device)
     : m_GraphicsDevice(device) {};
 
-void LucentCore::Texture::LoadTexture()
+void GRACE::Texture::LoadTexture()
 {
     m_TextureSRV.Release();
     if (m_GraphicsDevice.GetDevice() == nullptr)

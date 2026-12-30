@@ -4,7 +4,7 @@
 #include "Input.h"
 #include "GLFW/glfw3.h"
 
-namespace LucentCore
+namespace GRACE
 {
     /** GLFW window wrapper that forwards platform events to an application subclass. */
     class Window

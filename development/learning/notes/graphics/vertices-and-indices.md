@@ -65,6 +65,6 @@ for example in BasicMeshPrimitives.cpp in the IndicesGenerator we have MeshIndic
 
 This is the correct winding order because 
 
-## Connection to LucentCore
+## Connection to GRACE
 
 The current mesh data definition is in `engine/mesh/BasicMeshPrimitives.h`. The `Mesh` class uploads vertex and index arrays into GPU buffers. Check the current source before relying on this note for exact implementation details.

@@ -6,9 +6,9 @@
 
 The linker reported undefined references to:
 
-- `LucentCore::GraphicsDevice::GraphicsDevice()`
-- `LucentCore::GraphicsDevice::~GraphicsDevice()`
-- `LucentCore::GraphicsDevice::OnResize(GLFWwindow*, int, int)`
+- `GRACE::GraphicsDevice::GraphicsDevice()`
+- `GRACE::GraphicsDevice::~GraphicsDevice()`
+- `GRACE::GraphicsDevice::OnResize(GLFWwindow*, int, int)`
 
 The errors originated from object code built from `engine/window/Window.cpp`.
 

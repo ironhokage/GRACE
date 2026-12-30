@@ -2,7 +2,7 @@
 
 Thank you for taking an interest in GRACE. GRACE is a game-first engine project: proposed changes should primarily support making games, improving the game-development workflow, or strengthening the rendering and engine foundations those workflows depend on.
 
-The project is under active development, and its architecture and public interfaces may change. Parts of the repository still use the legacy `LucentCore` name.
+The project is under active development, and its architecture and public interfaces may change. Parts of the repository still use the legacy `GRACE` name.
 
 ## Before opening an issue or pull request
 
@@ -25,7 +25,7 @@ When adding a learning note:
 1. State the question or concept.
 2. Explain it in your own words.
 3. Include a small example, diagram, or derivation when useful.
-4. Link authoritative sources and relevant GRACE files (some paths and identifiers may still use the legacy `LucentCore` name).
+4. Link authoritative sources and relevant GRACE files (some paths and identifiers may still use the legacy `GRACE` name).
 5. Separate confirmed facts from assumptions and open questions.
 6. Mark incomplete or historical information honestly.
 

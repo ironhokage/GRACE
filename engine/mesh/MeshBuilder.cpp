@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <limits>
 
-bool LucentCore::MeshBuilder::InitializeMesh(GraphicsDevice &graphicsDevice, 
+bool GRACE::MeshBuilder::InitializeMesh(GraphicsDevice &graphicsDevice, 
     const MeshData &meshData){
     
     // Here we are clearing the old mesh vertex and index buffers, and resetting the index count to zero. 
@@ -47,7 +47,7 @@ bool LucentCore::MeshBuilder::InitializeMesh(GraphicsDevice &graphicsDevice,
     }
         
 }
-void LucentCore::MeshBuilder::CreateVertexBuffer(GraphicsDevice &graphicsDevice,
+void GRACE::MeshBuilder::CreateVertexBuffer(GraphicsDevice &graphicsDevice,
     const MeshData &meshData) {
         
         // Vertex buffer description
@@ -85,7 +85,7 @@ void LucentCore::MeshBuilder::CreateVertexBuffer(GraphicsDevice &graphicsDevice,
         VBData.DataSize = VertBuffDesc.Size;
         graphicsDevice.GetDevice()->CreateBuffer(VertBuffDesc, &VBData, &m_MeshVertexBuffer);
 }
-void LucentCore::MeshBuilder::CreateIndexBuffer(GraphicsDevice &graphicsDevice,
+void GRACE::MeshBuilder::CreateIndexBuffer(GraphicsDevice &graphicsDevice,
     const MeshData &meshData) {
         // IndBuffDesc is a structure that describes the properties of the index buffer. It has several members, including Name, Usage, BindFlags, and Size.
         Diligent::BufferDesc IndBuffDesc;
@@ -118,7 +118,7 @@ void LucentCore::MeshBuilder::CreateIndexBuffer(GraphicsDevice &graphicsDevice,
         IBData.DataSize = IndBuffDesc.Size;
         graphicsDevice.GetDevice()->CreateBuffer(IndBuffDesc, &IBData, &m_MeshIndexBuffer);
 }
-Diligent::RefCntAutoPtr<Diligent::IPipelineState> LucentCore::MeshBuilder::CreatePipelineState(GraphicsDevice& graphicsDevice, const CreatePSOInfo& CreateInfo) {
+Diligent::RefCntAutoPtr<Diligent::IPipelineState> GRACE::MeshBuilder::CreatePipelineState(GraphicsDevice& graphicsDevice, const CreatePSOInfo& CreateInfo) {
     //
     if (graphicsDevice.GetDevice() == nullptr || CreateInfo.pDevice == nullptr || CreateInfo.VSFilePath == nullptr || CreateInfo.PSFilePath == nullptr)
     {

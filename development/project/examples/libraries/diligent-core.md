@@ -1,8 +1,8 @@
 # Diligent Core
 
-[Diligent Engine](https://github.com/DiligentGraphics/DiligentEngine) is the graphics abstraction used by LucentCore.
+[Diligent Engine](https://github.com/DiligentGraphics/DiligentEngine) is the graphics abstraction used by GRACE.
 
-## Role in LucentCore
+## Role in GRACE
 
 The current `GraphicsDevice` wrapper owns the Diligent render device, immediate context, and swap chain. Other systems use those objects to create resources and issue rendering commands.
 
@@ -17,4 +17,4 @@ The current `GraphicsDevice` wrapper owns the Diligent render device, immediate 
 
 ## Study notes
 
-When reading Diligent examples, record the feature demonstrated, the API objects involved, and which parts are relevant to LucentCore. Avoid copying an example wholesale without understanding its assumptions and lifecycle.
+When reading Diligent examples, record the feature demonstrated, the API objects involved, and which parts are relevant to GRACE. Avoid copying an example wholesale without understanding its assumptions and lifecycle.

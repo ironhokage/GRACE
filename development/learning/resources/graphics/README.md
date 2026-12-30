@@ -7,4 +7,4 @@ Resources for graphics APIs, rendering, geometry, shaders, presentation, and GPU
 - [Vertex shaders and vertex input](Vertex%20Shader.md)
 - [Vertex buffer objects](Vertex%20Buffer%20Objects.md)
 
-Use the linked resource notes to record what was studied and how the material relates to LucentCore's renderer.
+Use the linked resource notes to record what was studied and how the material relates to GRACE's renderer.

@@ -6,7 +6,7 @@
 #include "glm/geometric.hpp"
 #include "glm/trigonometric.hpp"
 
-namespace LucentCore 
+namespace GRACE 
 {
     #pragma region Normal Camera
 

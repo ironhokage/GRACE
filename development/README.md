@@ -24,7 +24,7 @@ When it makes sense, include:
 - **What it is:** define the concept in your own words.
 - **Why it matters:** explain the problem it solves.
 - **How it works:** describe the important mechanism, with a small example or diagram.
-- **GRACE connection:** point to the system or source files where the idea applies. Some existing source identifiers may still use the legacy `LucentCore` name.
+- **GRACE connection:** point to the system or source files where the idea applies. Some existing source identifiers may still use the legacy `GRACE` name.
 - **What you learned:** record what became clearer and what changed in your understanding.
 - **Open questions:** keep unresolved details visible instead of guessing.
 - **Sources:** link the material used and distinguish a source's explanation from your own conclusions.

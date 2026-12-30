@@ -1,6 +1,6 @@
 #include "Input.h"
 
-namespace LucentCore
+namespace GRACE
 {
     void Input::OnKeyEvent(Key key, KeyState state)
     {
