@@ -1,11 +1,17 @@
-# LucentCore
+# GRACE Engine
+
+**G.R.A.C.E. — Graphics Ray-Tracing Architecture for Computer Entertainment**
 
 [![Linux Build](https://github.com/ironhokage/LucentCore/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/ironhokage/LucentCore/actions/workflows/linux.yml)
 [![Windows Build](https://github.com/ironhokage/LucentCore/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/ironhokage/LucentCore/actions/workflows/windows.yml)
 
-LucentCore is an early-stage C++ engine project focused on building a reusable foundation for real-time rendering and simulation-oriented applications. The goal is to understand and develop the systems underneath an engine: platform and input handling, graphics, resources, scene representation, and eventually higher-level tools.
+GRACE is a game-first C++ engine project. Its primary purpose is to make excellent games: the rendering technology, editor, asset pipeline, animation, physics, audio, scripting, profiling, and deployment systems are all in service of game development.
 
-The project is actively evolving. Interfaces, architecture, and feature coverage are not yet stable; treat this repository as a work in progress rather than a production-ready engine.
+The long-term rendering direction is ray-tracing-first, with rasterization retained where it is useful for supporting passes, tooling, compatibility, and fallback. GRACE is not intended to become a general-purpose platform whose priorities are dictated by unrelated application domains. Simulation, robotics, and research may reuse suitable engine foundations as secondary extensions, but games remain the central purpose and architectural priority.
+
+GRACE is at an early stage. The current codebase is a foundation under active development, not a production-ready engine. Interfaces, architecture, and feature coverage are not yet stable. Existing implementation should not be confused with the broader long-term vision.
+
+> **Repository transition:** this repository and parts of its source code still use the legacy name `LucentCore`. The GitHub repository URL, C++ namespace, executable name, and internal identifiers have not yet been renamed. The project is now branded as GRACE.
 
 ## Current foundations
 
@@ -65,7 +71,7 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
 
-Run the executable with the backend supported by your build. For example:
+Run the executable with the backend supported by your build. The current executable still uses its legacy name:
 
 ```sh
 # Linux (Vulkan)
@@ -113,10 +119,10 @@ To inspect or customize the configuration, edit `Doxyfile`. The [Doxygen manual]
 
 ## Contributing and learning
 
-LucentCore is being developed as a learning project as well as an engine. The development notes aim to explain the underlying ideas in plain language, connect them to the implementation, record experiments and mistakes, and leave useful paths for future readers.
+GRACE is being developed as a learning project as well as a game engine. The development notes aim to explain the underlying ideas in plain language, connect them to the implementation, record experiments and mistakes, and leave useful paths for future readers.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines, and the [development guide](development/README.md) for the documentation structure and suggested learning workflow.
 
 ## Licensing
 
-LucentCore is distributed under the MIT License; see [LICENSE](LICENSE). Third-party dependencies retain their own licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the license files preserved in each dependency directory.
+The project is distributed under the MIT License; see [LICENSE](LICENSE). Third-party dependencies retain their own licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the license files preserved in each dependency directory.
