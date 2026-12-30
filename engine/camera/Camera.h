@@ -33,7 +33,7 @@ public:
             glm::float32           FOV = 60.0f;
             // Zoom limits and scroll behavior.
             /** FOV limit at maximum zoom-in. */
-            glm::float32           zoomInLimitFOV = 0.7f;
+            glm::float32           zoomInLimitFOV = 0.25f;
             /** Strength of one scroll notch */
             glm::float32  zoomPerStep = 0.2f;
             /** Seconds; higher = longer glide */  
@@ -41,7 +41,7 @@ public:
             /** Deltas this small are ignored */ 
             glm::float32  scrollDeadzone = 0.01f; 
             /** Lowest look speed multiplier */
-            glm::float32  minSensitivity = 0.15f; 
+            glm::float32  minSensitivity = 0.05f; 
             /** Pre-transform applied by the display surface. */
             Diligent::SURFACE_TRANSFORM PreTransform  = Diligent::SURFACE_TRANSFORM_IDENTITY;
         };

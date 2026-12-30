@@ -173,7 +173,6 @@ namespace LucentCore
 
        m_ProjMatrix = glm::perspectiveLH_ZO(
         glm::radians(fov()), AspectRatio, NearClipPlane, FarClipPlane);
-
     }
 
     // Smoothing helpers

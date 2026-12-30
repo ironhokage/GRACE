@@ -98,8 +98,8 @@ add_executable(LucentCore
         engine/geometry/BasicMeshPrimitives.cpp
         engine/mesh/MeshData.h
         engine/mesh/IMesh.h
-        engine/material/material.h
-        engine/material/material.cpp)
+        engine/material/Material.h
+        engine/material/Material.cpp)
 
 if(APPLE)
     enable_language(OBJCXX)
