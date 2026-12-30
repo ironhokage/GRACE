@@ -53,7 +53,7 @@ namespace LucentCore
 
         CamMoveDir = glm::clamp(CamMoveDir, -25.0f, 25.0f);
 
-        m_fCurrentSpeed = length(CamMoveDir);
+        m_fCurrentSpeed = length(CamMoveDir) * m_fMoveSpeed;
 
         glm::vec3 posDelta = CamMoveDir * ElapsedTime;
 
@@ -108,7 +108,7 @@ namespace LucentCore
         // Build the view matrix: inverse rotation, then inverse translation.
         m_ViewMatrix = WorldRotation * glm::translate(glm::mat4{1.0f}, -m_Pos);
 
-        m_WorldMatrix = WorldRotation * glm::translate(glm::mat4{1.0f}, m_Pos);
+        m_WorldMatrix = glm::translate(glm::mat4{1.0f}, m_Pos) * CamRot;
     }
 
     // Reference coordinate system
@@ -153,8 +153,8 @@ namespace LucentCore
 
     // Camera orientation
     void Camera::SetRotation(float Yaw, float Pitch) {
-        m_fYawAngle = Yaw;
-        m_fPitchAngle = Pitch;
+        m_fYawAngle = m_lookAt_Yaw = Yaw;
+        m_fPitchAngle = m_lookAt_Pitch = glm::clamp(Pitch, -glm::half_pi<glm::float32>(), +glm::half_pi<glm::float32>());
     }
 
     // Projection
@@ -164,15 +164,16 @@ namespace LucentCore
         glm::float32 FOV, 
         Diligent::SURFACE_TRANSFORM SrfPreTransform)
     {
+        if (NearClipPlane <= 0.0f || FarClipPlane <= NearClipPlane || AspectRatio <= 0.0f || FOV <= 0.0f || FOV >= glm::pi<glm::float32>()) {
+            LOG_WARNING_MESSAGE("Invalid camera projection parameters; keeping the previous projection.");
+            return;
+        }
         m_ProjAttribs.NearClipPlane = NearClipPlane;
-        m_ProjAttribs.FarClipPlane  = FarClipPlane;
-        m_ProjAttribs.AspectRatio   = AspectRatio;
+        m_ProjAttribs.FarClipPlane = FarClipPlane;
+        m_ProjAttribs.AspectRatio = AspectRatio;
         m_ProjAttribs.FOV = glm::degrees(FOV);
-
-        m_ProjAttribs.PreTransform  = SrfPreTransform;
-
-       m_ProjMatrix = glm::perspectiveLH_ZO(
-        glm::radians(fov()), AspectRatio, NearClipPlane, FarClipPlane);
+        m_ProjAttribs.PreTransform = SrfPreTransform;
+        m_ProjMatrix = glm::perspectiveLH_ZO(glm::radians(fov()), AspectRatio, NearClipPlane, FarClipPlane);
 
     }
 
@@ -230,10 +231,8 @@ namespace LucentCore
     void Camera::OnScroll(float scrollY) {
         if (glm::abs(scrollY) <= m_ProjAttribs.scrollDeadzone) return;
 
-        int direction = (scrollY > 0.01f) ? 1 : (scrollY < 0.01f && scrollY != 0.0f) ? -1 : 0;
-       
         m_target = glm::clamp(
-            m_target + direction * m_ProjAttribs.zoomPerStep,
+            m_target + scrollY * m_ProjAttribs.zoomPerStep,
             0.0f,
             zoomForFov(m_ProjAttribs.zoomInLimitFOV));
     }
