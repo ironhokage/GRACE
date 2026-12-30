@@ -29,7 +29,7 @@ static constexpr std::array<glm::vec3, NumFaces> FaceNormals{
 Without `<array>`, MSVC reports errors similar to:
 
 ```text
-LucentCore\engine\geometry\BasicMeshPrimitives.cpp(68):
+GRACE\\engine\\geometry\\BasicMeshPrimitives.cpp(68):
 error C2027: use of undefined type 'std::array<glm::vec3,6>'
 ```
 
@@ -57,3 +57,5 @@ Project and third-party headers should keep their existing quoting style:
 ```
 
 This behavior is not strictly limited to Windows 11, although, this specific error was only observed on a Windows build. C++ headers must include every standard header they use directly. The Linux toolchain may happen to provide the same type indirectly, while MSVC correctly requires the explicit `<array>` include.
+
+> **Correction — what I got wrong:** This is not a Windows or MSVC-specific requirement. Any source file that uses `std::array` should include `<array>` directly. Another compiler may have made it work because another header indirectly included `<array>`, but relying on that is not correct. The standard header is required because it declares `std::array`, not because of the operating system.

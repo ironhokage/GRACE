@@ -2,10 +2,10 @@
 
 This directory has two connected purposes:
 
-1. **Track the learning behind LucentCore.** Record what is being studied, what is understood, what remains unclear, and how ideas are tested in the engine.
+1. **Track the learning behind GRACE.** Record what is being studied, what is understood, what remains unclear, and how ideas are tested in the engine.
 2. **Help other people learn.** Turn useful discoveries into explanations that a new contributor can follow without needing the full conversation or history behind the project.
 
-It is both a personal engineering notebook and a public-facing technical knowledge base. It is not a replacement for the source code: when implementation details and notes disagree, the current source code is the authority.
+GRACE is a game-first engine project. The notes support understanding and building its systems; they do not override the priority of making games. This directory is both an engineering notebook and a public-facing technical knowledge base. It is not a replacement for the source code: when implementation details and notes disagree, the current source code is the authority.
 
 ## Start here
 
@@ -24,7 +24,7 @@ When it makes sense, include:
 - **What it is:** define the concept in your own words.
 - **Why it matters:** explain the problem it solves.
 - **How it works:** describe the important mechanism, with a small example or diagram.
-- **LucentCore connection:** point to the system or source files where the idea applies.
+- **GRACE connection:** point to the system or source files where the idea applies. Some existing source identifiers may still use the legacy `GRACE` name.
 - **What you learned:** record what became clearer and what changed in your understanding.
 - **Open questions:** keep unresolved details visible instead of guessing.
 - **Sources:** link the material used and distinguish a source's explanation from your own conclusions.

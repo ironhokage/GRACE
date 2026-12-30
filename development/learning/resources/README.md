@@ -1,6 +1,6 @@
 # Learning Resources
 
-A curated index of books, courses, documentation, videos, papers, and repositories used while learning the subjects behind LucentCore.
+A curated index of books, courses, documentation, videos, papers, and repositories used while learning the subjects behind GRACE.
 
 - [Graphics](graphics/README.md)
 - [Physics](physics/README.md)

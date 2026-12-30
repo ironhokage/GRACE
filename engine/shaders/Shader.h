@@ -5,7 +5,7 @@
 #include <iterator>
 #include <stdexcept>
 
-namespace LucentCore{
+namespace GRACE{
     
     /** Utility for reading shader source files into memory. */
     class Shader {

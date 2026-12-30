@@ -6,7 +6,7 @@
 #include "glm/glm.hpp"
 #include "DebugUtilities.hpp"
 
-namespace LucentCore
+namespace GRACE
 {
     /** Cursor position and scroll-wheel movement reported by the window system. */
     struct MouseState 
@@ -15,7 +15,7 @@ namespace LucentCore
         glm::float32        PosX   = -1;
         /** Cursor y coordinate; initialized to -1 until received. */
         glm::float32        PosY   = -1;
-        /** Reserved for wheel input; currently remains zero. */
+        /** Accumulated scroll offsets since the previous ClearState call. */
         glm::vec2        WheelDelta = {0.0f, 0.0f};
     };
 
@@ -71,7 +71,7 @@ namespace LucentCore
         void OnMouseEvent(glm::vec2 pos);
         /** @return The latest cursor position and wheel state. */
         const MouseState& GetMouseState() { return m_MouseState; }
-        void SetScrolWheelState(glm::vec2 wheelData) { m_MouseState.WheelDelta = wheelData; }
+        void SetScrolWheelState(glm::vec2 wheelData) { m_MouseState.WheelDelta += wheelData; }
     
         /** Dispatches queued key events and advances pressed keys to Repeat. */
         void Update();

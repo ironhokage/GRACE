@@ -14,7 +14,7 @@ Explain what `std::function` represents and what kinds of callable objects it ca
 
 ## When it is useful
 
-Describe possible uses in engine code, such as callbacks or configurable behavior. Link to a real LucentCore use only after one exists.
+Describe possible uses in engine code, such as callbacks or configurable behavior. Link to a real GRACE use only after one exists.
 
 ## Alternatives
 

@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible problem in LucentCore
+about: Report a reproducible problem in GRACE
 title: "[Bug] "
 labels: bug
 assignees: ""

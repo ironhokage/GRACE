@@ -1,6 +1,6 @@
 # Learning
 
-This section records the concepts and practical knowledge used to build LucentCore. It is organized by learning activity rather than by the engine's source-code directories.
+This section records the concepts and practical knowledge used to build GRACE. It is organized by learning activity rather than by the engine's source-code directories.
 
 | Area | Contents |
 | --- | --- |
@@ -12,4 +12,4 @@ This section records the concepts and practical knowledge used to build LucentCo
 | [Experiments](experiments/README.md) | Small tests used to validate an idea or compare approaches |
 | [Questions](questions/README.md) | Unresolved questions and records of how understanding develops |
 
-Keep a distinction between **reference** (what a source says), **understanding** (your explanation in your own words), and **project decision** (what LucentCore will do and why). A researched idea is not automatically an adopted design.
+Keep a distinction between **reference** (what a source says), **understanding** (your explanation in your own words), and **project decision** (what GRACE will do and why). A researched idea is not automatically an adopted design.

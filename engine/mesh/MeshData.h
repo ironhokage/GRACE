@@ -4,7 +4,7 @@
 #include <glm/glm.hpp>
 #include "BasicTypes.h"
 
-namespace LucentCore
+namespace GRACE
 {
     struct Vertex
     {

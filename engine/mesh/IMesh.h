@@ -7,7 +7,7 @@ namespace Diligent
     class IBuffer;
 }
 
-namespace LucentCore
+namespace GRACE
 {
     class IMesh
     {

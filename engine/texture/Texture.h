@@ -5,7 +5,7 @@
 
 #include <ShaderResourceBinding.h>
 
-namespace LucentCore
+namespace GRACE
 {
     /** Loads a GPU texture and exposes its shader-resource view. */
     class Texture

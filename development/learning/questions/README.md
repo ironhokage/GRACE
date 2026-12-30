@@ -1,6 +1,6 @@
 # Questions
 
-This area tracks unresolved questions that appear while studying or developing LucentCore.
+This area tracks unresolved questions that appear while studying or developing GRACE.
 
 A question is worth recording when it blocks understanding, affects an implementation decision, or is likely to matter again. Keep one main question per note when possible.
 

@@ -26,6 +26,8 @@ std::size_t totalBytes = sizeof(T) * elements.size();
 
 Multiplying the element size by the element count gives the number of bytes occupied by the sequence.
 
+> **Correction / extra detail:** `.size()` gives the number of elements currently in the vector. It does not give the vector's allocated capacity. If the vector has reserved extra space, `.capacity()` can be larger than `.size()`. For calculating the bytes occupied by the elements being uploaded, using `size()` is the right calculation.
+
 ## Mesh example
 
 A mesh's vertex list and index list can be uploaded to GPU buffers using the same formula:
@@ -58,4 +60,3 @@ Assuming each index is a 32-bit unsigned integer:
 The actual vertex size should be checked for the exact vertex type and ABI rather than assumed from the number of fields.
 
 > **Bytes required = size of one element × number of elements.**
-

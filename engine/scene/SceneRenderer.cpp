@@ -11,7 +11,7 @@
 #include <random>
 #include <vector>
 
-void LucentCore::SceneRenderer::CreatePipelineState() {
+void GRACE::SceneRenderer::CreatePipelineState() {
 
     // LayoutElements is an array that describes the input layout of the vertex buffer. 
     // Each element in the array corresponds to a vertex attribute (position, normal, texture coordinate, etc.) 
@@ -73,6 +73,8 @@ void LucentCore::SceneRenderer::CreatePipelineState() {
 
 
     m_pPSO = GetMeshBuilder().CreatePipelineState(m_GraphicsDevice, CreateInfo);
+    if (!m_pPSO)
+        throw std::runtime_error("Failed to create the mesh graphics pipeline state.");
 
     CreateUniformBuffer(
         m_GraphicsDevice.GetDevice(),
@@ -83,16 +85,22 @@ void LucentCore::SceneRenderer::CreatePipelineState() {
         Diligent::BIND_UNIFORM_BUFFER,
         Diligent::CPU_ACCESS_NONE);
 
-    m_pPSO->GetStaticVariableByName(
-        Diligent::SHADER_TYPE_VERTEX,
-        "Constants")->Set(m_VSConstants);
+    auto* ConstantsVariable = m_pPSO->GetStaticVariableByName(
+        Diligent::SHADER_TYPE_VERTEX, "Constants");
+    if (ConstantsVariable == nullptr || !m_VSConstants)
+        throw std::runtime_error("Failed to create or bind the vertex shader constants buffer.");
+    ConstantsVariable->Set(m_VSConstants);
 
     m_pPSO->CreateShaderResourceBinding(&m_pSRB, true);
+    if (!m_pSRB)
+        throw std::runtime_error("Failed to create shader resource binding.");
 
     CreateInstanceBuffer();
+    if (!m_InstanceBuffer)
+        throw std::runtime_error("Failed to create the instance buffer.");
 }
 
-void LucentCore::SceneRenderer::CreateInstanceBuffer()
+void GRACE::SceneRenderer::CreateInstanceBuffer()
 {
     // Create instance data buffer that will store transformation matrices
     Diligent::BufferDesc InstBuffDesc;
@@ -111,7 +119,7 @@ void LucentCore::SceneRenderer::CreateInstanceBuffer()
 
     PopulateInstanceBuffer();
 }
-void LucentCore::SceneRenderer::PopulateInstanceBuffer() 
+void GRACE::SceneRenderer::PopulateInstanceBuffer() 
 {
     const size_t gridSize = static_cast<size_t>(m_GridSize);
     std::vector<InstanceData> Instances(gridSize * gridSize * gridSize);
@@ -180,7 +188,7 @@ void LucentCore::SceneRenderer::PopulateInstanceBuffer()
     m_GraphicsDevice.GetContext()->UpdateBuffer(m_InstanceBuffer, 0, DataSize, Instances.data(), Diligent::RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
 }
 
-void LucentCore::SceneRenderer::Render(float deltaTime) {
+void GRACE::SceneRenderer::Render(float deltaTime) {
         Diligent::ITextureView* pRTV = GetGraphicsDevice().GetSwapChain()->GetCurrentBackBufferRTV();
         Diligent::ITextureView* pDSV = GetGraphicsDevice().GetSwapChain()->GetDepthBufferDSV();
 
@@ -231,7 +239,7 @@ void LucentCore::SceneRenderer::Render(float deltaTime) {
         GetGraphicsDevice().GetSwapChain()->Present();
 }
 
-bool LucentCore::SceneRenderer::InitializeRenderPipeline() { 
+bool GRACE::SceneRenderer::InitializeRenderPipeline() { 
     try 
     {
         // I have added this if statement to check if the mesh initialization is successful. 
@@ -255,10 +263,12 @@ bool LucentCore::SceneRenderer::InitializeRenderPipeline() {
                 Diligent::SHADER_TYPE_PIXEL,
                 "g_Texture");
 
-        if (TextureVariable == nullptr)
-            std::cerr << "g_Texture shader variable was not found\n";
-        else
-            TextureVariable->Set(m_Texture.GetTextureView());
+        if (TextureVariable == nullptr || m_Texture.GetTextureView() == nullptr)
+        {
+            std::cerr << "Failed to bind the texture array to g_Texture." << std::endl;
+            return false;
+        }
+        TextureVariable->Set(m_Texture.GetTextureView());
 
         return true;
 

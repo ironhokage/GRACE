@@ -1,7 +1,9 @@
 #include "MeshBuilder.h" 
 #include "RasterizerState.h"
+#include <algorithm>
+#include <limits>
 
-bool LucentCore::MeshBuilder::InitializeMesh(GraphicsDevice &graphicsDevice, 
+bool GRACE::MeshBuilder::InitializeMesh(GraphicsDevice &graphicsDevice, 
     const MeshData &meshData){
     
     // Here we are clearing the old mesh vertex and index buffers, and resetting the index count to zero. 
@@ -13,7 +15,10 @@ bool LucentCore::MeshBuilder::InitializeMesh(GraphicsDevice &graphicsDevice,
 
     if (graphicsDevice.GetDevice() == nullptr ||
         meshData.Vertices.empty() ||
-        meshData.Indices.empty())
+        meshData.Indices.empty() ||
+        meshData.Indices.size() > std::numeric_limits<Diligent::Uint32>::max() ||
+        meshData.Indices.size() % 3 != 0 ||
+        std::any_of(meshData.Indices.begin(), meshData.Indices.end(), [&meshData](Diligent::Uint32 index) { return index >= meshData.Vertices.size(); }))
     {
         std::cerr << "Failed to initialize mesh: missing graphics device or mesh data"
                   << std::endl;
@@ -42,7 +47,7 @@ bool LucentCore::MeshBuilder::InitializeMesh(GraphicsDevice &graphicsDevice,
     }
         
 }
-void LucentCore::MeshBuilder::CreateVertexBuffer(GraphicsDevice &graphicsDevice,
+void GRACE::MeshBuilder::CreateVertexBuffer(GraphicsDevice &graphicsDevice,
     const MeshData &meshData) {
         
         // Vertex buffer description
@@ -80,7 +85,7 @@ void LucentCore::MeshBuilder::CreateVertexBuffer(GraphicsDevice &graphicsDevice,
         VBData.DataSize = VertBuffDesc.Size;
         graphicsDevice.GetDevice()->CreateBuffer(VertBuffDesc, &VBData, &m_MeshVertexBuffer);
 }
-void LucentCore::MeshBuilder::CreateIndexBuffer(GraphicsDevice &graphicsDevice,
+void GRACE::MeshBuilder::CreateIndexBuffer(GraphicsDevice &graphicsDevice,
     const MeshData &meshData) {
         // IndBuffDesc is a structure that describes the properties of the index buffer. It has several members, including Name, Usage, BindFlags, and Size.
         Diligent::BufferDesc IndBuffDesc;
@@ -113,8 +118,14 @@ void LucentCore::MeshBuilder::CreateIndexBuffer(GraphicsDevice &graphicsDevice,
         IBData.DataSize = IndBuffDesc.Size;
         graphicsDevice.GetDevice()->CreateBuffer(IndBuffDesc, &IBData, &m_MeshIndexBuffer);
 }
-Diligent::RefCntAutoPtr<Diligent::IPipelineState> LucentCore::MeshBuilder::CreatePipelineState(GraphicsDevice& graphicsDevice, const CreatePSOInfo& CreateInfo) {
+Diligent::RefCntAutoPtr<Diligent::IPipelineState> GRACE::MeshBuilder::CreatePipelineState(GraphicsDevice& graphicsDevice, const CreatePSOInfo& CreateInfo) {
     //
+    if (graphicsDevice.GetDevice() == nullptr || CreateInfo.pDevice == nullptr || CreateInfo.VSFilePath == nullptr || CreateInfo.PSFilePath == nullptr)
+    {
+        std::cerr << "Cannot create mesh pipeline: required device or shader input is missing." << std::endl;
+        return {};
+    }
+
     Diligent::GraphicsPipelineStateCreateInfo PSOCreateInfo;
 
     //
@@ -168,10 +179,14 @@ Diligent::RefCntAutoPtr<Diligent::IPipelineState> LucentCore::MeshBuilder::Creat
         ShaderCI.EntryPoint = "main";                            //
         ShaderCI.Desc.Name = "Mesh vertex shader";               //
         ShaderCI.Source = CreateInfo.VSFilePath;                       //
-        graphicsDevice.GetDevice()->CreateShader(ShaderCI, &pVS); //
+        graphicsDevice.GetDevice()->CreateShader(ShaderCI, &pVS);
+    }
+    if (!pVS)
+    {
+        std::cerr << "Failed to create mesh vertex shader." << std::endl;
+        return {};
     }
 
-    //
     Diligent::RefCntAutoPtr<Diligent::IShader> pPS;
     {
         ShaderCI.Desc.ShaderType = Diligent::SHADER_TYPE_PIXEL;
@@ -179,6 +194,11 @@ Diligent::RefCntAutoPtr<Diligent::IPipelineState> LucentCore::MeshBuilder::Creat
         ShaderCI.Desc.Name = "Mesh pixel shader";
         ShaderCI.Source = CreateInfo.PSFilePath;
         graphicsDevice.GetDevice()->CreateShader(ShaderCI, &pPS);
+    }
+    if (!pPS)
+    {
+        std::cerr << "Failed to create mesh pixel shader." << std::endl;
+        return {};
     }
 
     PSOCreateInfo.GraphicsPipeline.InputLayout.LayoutElements =
@@ -218,6 +238,6 @@ Diligent::RefCntAutoPtr<Diligent::IPipelineState> LucentCore::MeshBuilder::Creat
     PSOCreateInfo.PSODesc.ResourceLayout.NumImmutableSamplers = _countof(ImtblSamplers);
 
     Diligent::RefCntAutoPtr<Diligent::IPipelineState> pPSO;
-    CreateInfo.pDevice->CreateGraphicsPipelineState(PSOCreateInfo, &pPSO);
+    graphicsDevice.GetDevice()->CreateGraphicsPipelineState(PSOCreateInfo, &pPSO);
     return pPSO;
 }

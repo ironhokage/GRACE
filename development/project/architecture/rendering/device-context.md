@@ -4,7 +4,7 @@
 
 A device context is the interface used to issue rendering and resource-update commands. Depending on the graphics API and context type, commands may be recorded, submitted, or executed through the context.
 
-## LucentCore
+## GRACE
 
 `GraphicsDevice` owns the Diligent immediate context and exposes it through `GetContext()`.
 
@@ -16,6 +16,6 @@ The context is not the render device. The device creates resources; the context 
 
 ## Questions to revisit
 
-- When should LucentCore introduce deferred contexts or command recording?
+- When should GRACE introduce deferred contexts or command recording?
 - Which system owns frame-level command submission?
 - How should resource-state transitions be organized as rendering becomes more complex?

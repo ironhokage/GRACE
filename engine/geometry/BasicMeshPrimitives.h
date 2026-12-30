@@ -4,7 +4,7 @@
 #include <glm/glm.hpp>
 #include "BasicTypes.h" // Diligent::Uint32
 
-namespace LucentCore
+namespace GRACE
 {
 
     class BasicMeshPrimitives

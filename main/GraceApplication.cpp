@@ -2,18 +2,18 @@
 // Created by Ababei Tudor Alexandru on 28.08.2026.
 //
 
-#include "LucentMainApplication.h"
+#include "GraceApplication.h"
 #include <chrono>
 
-namespace LucentCore
+namespace GRACE
 {
-    LucentMainApplication::~LucentMainApplication() {}
+    GraceApplication::~GraceApplication() {}
 
-    int LucentMainApplication::Run(int argc, const char** argv) {
+    int GraceApplication::Run(int argc, const char** argv) {
         if (!commandLine.ProcessCommandLine(argc, argv, DevType ))
             return -1;
 
-        Diligent::String title("Lucent Core");
+        Diligent::String title("GRACE Engine");
         switch (DevType)
         {
             case Diligent::RENDER_DEVICE_TYPE_D3D12:  title.append(" (D3D12)"); break;
@@ -57,7 +57,7 @@ namespace LucentCore
         return 0;
     }
 
-    bool LucentMainApplication::Initialize() {
+    bool GraceApplication::Initialize() {
         try
         {
             if (!m_Camera.Initialize())
@@ -73,7 +73,7 @@ namespace LucentCore
         }
     }
 
-    void LucentMainApplication::Update(float deltaTime) {
+    void GraceApplication::Update(float deltaTime) {
 
         m_Camera.Update(m_Input, deltaTime);
         float scrollInput = m_Input.GetMouseState().WheelDelta.y;
@@ -95,27 +95,27 @@ namespace LucentCore
         m_SceneRenderer.SetViewMatrix(m_Camera.GetViewMatrix());
     }
 
-    void LucentMainApplication::KeyEvent(Input::Key key, Input::KeyState state) {
+    void GraceApplication::KeyEvent(Input::Key key, Input::KeyState state) {
         m_Input.OnKeyEvent(key, state);
     }
 
-    void LucentMainApplication::MouseEvent(glm::vec2 pos) {
+    void GraceApplication::MouseEvent(glm::vec2 pos) {
         m_Input.OnMouseEvent(pos);
     }
 
-    void LucentMainApplication::MouseScroll(glm::vec2 pos) {
+    void GraceApplication::MouseScroll(glm::vec2 pos) {
         m_Input.SetScrolWheelState(pos);
     }
 
-    void LucentMainApplication::FramebufferResized(int width, int height) {
+    void GraceApplication::FramebufferResized(int width, int height) {
         if (m_Graphics.GetSwapChain() != nullptr)
             m_Graphics.OnResize(width, height);
     }
 
-} // LucentCore
+} // GRACE
 
 int main(int argc, const char** argv)
 {
-    LucentCore::LucentMainApplication application;
+    GRACE::GraceApplication application;
     return application.Run(argc, argv);
 }

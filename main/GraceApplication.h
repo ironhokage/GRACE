@@ -10,14 +10,14 @@
 #include "SceneRenderer.h"
 #include "Camera.h"
 
-namespace LucentCore {
+namespace GRACE {
 
     /** Top-level application that owns the window, renderer, camera, and input. */
-    class LucentMainApplication final : public Window
+    class GraceApplication final : public Window
     {
 public:
-        LucentMainApplication() = default;
-        ~LucentMainApplication() override;
+        GraceApplication() = default;
+        ~GraceApplication() override;
 
         /** Initializes and runs the application event/render loop.
          * @param argc Argument count from main.
@@ -46,4 +46,4 @@ private:
         Diligent::RENDER_DEVICE_TYPE DevType = Diligent::RENDER_DEVICE_TYPE_UNDEFINED;
     };
 
-} // LucentCore
+} // GRACE

@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-LucentCore includes third-party libraries. Their source files and license notices are retained in `thirdparty/`. The MIT license at the repository root applies to LucentCore's own work; it does not replace the licenses of bundled dependencies or their nested components.
+GRACE Engine includes third-party libraries. Their source files and license notices are retained in `thirdparty/`. The MIT license at the repository root applies to GRACE Engine's own work; it does not replace the licenses of bundled dependencies or their nested components.
 
 ## Direct dependencies
 

@@ -1,11 +1,14 @@
-# Contributing to LucentCore
+# Contributing to GRACE
 
-Thank you for taking an interest in LucentCore. The project is under active development, and its architecture and public interfaces may change.
+Thank you for taking an interest in GRACE. GRACE is a game-first engine project: proposed changes should primarily support making games, improving the game-development workflow, or strengthening the rendering and engine foundations those workflows depend on.
+
+The project is under active development, and its architecture and public interfaces may change. Parts of the repository still use the legacy `GRACE` name.
 
 ## Before opening an issue or pull request
 
 - Search existing issues and discussions for the same topic.
 - Describe the problem or proposed change clearly.
+- Explain how the change supports game development or an engine foundation needed by games.
 - For engine changes, identify the affected subsystem and any relevant graphics backend.
 - For learning documentation, explain the concept in your own words and link the references used.
 
@@ -22,7 +25,7 @@ When adding a learning note:
 1. State the question or concept.
 2. Explain it in your own words.
 3. Include a small example, diagram, or derivation when useful.
-4. Link authoritative sources and relevant LucentCore files.
+4. Link authoritative sources and relevant GRACE files (some paths and identifiers may still use the legacy `GRACE` name).
 5. Separate confirmed facts from assumptions and open questions.
 6. Mark incomplete or historical information honestly.
 

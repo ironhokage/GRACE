@@ -9,9 +9,9 @@ This resource page is a placeholder for notes about vertex buffer objects and th
 - What data does a vertex buffer store?
 - How does a vertex-input layout describe the data to the graphics pipeline?
 - How do vertex buffers relate to index buffers and draw calls?
-- What are the differences between immutable, default, and dynamic buffer usage in the APIs used by LucentCore?
+- What are the differences between immutable, default, and dynamic buffer usage in the APIs used by GRACE?
 
-## LucentCore connection
+## GRACE connection
 
 The initial GPU mesh-buffer implementation is in `engine/mesh/Mesh.cpp`. Compare its Diligent buffer descriptors and upload data with the official API documentation.
 

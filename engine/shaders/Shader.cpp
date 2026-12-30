@@ -1,6 +1,6 @@
 #include "Shader.h"
 
-std::string LucentCore::Shader::ReadShaderSource(const std::string &filePath)
+std::string GRACE::Shader::ReadShaderSource(const std::string &filePath)
 {
     std::ifstream file(filePath);
     std::string shaderSource;

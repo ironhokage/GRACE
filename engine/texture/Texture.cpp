@@ -8,12 +8,19 @@
 #include <sstream>
 #include <vector>
 
-LucentCore::Texture::Texture(GraphicsDevice &device)
+GRACE::Texture::Texture(GraphicsDevice &device)
     : m_GraphicsDevice(device) {};
 
-void LucentCore::Texture::LoadTexture()
+void GRACE::Texture::LoadTexture()
 {
-    try 
+    m_TextureSRV.Release();
+    if (m_GraphicsDevice.GetDevice() == nullptr)
+    {
+        std::cerr << "Cannot load textures before the graphics device is initialized." << std::endl;
+        return;
+    }
+
+    try
     {
         // !! When making a vector we MUST use a data type, we CAN NOT do something like: 
         // Diligent::RefCntAutoPtr<Diligent::ITextureLoader> TexLoaderPtr
@@ -44,8 +51,16 @@ void LucentCore::Texture::LoadTexture()
 
             // We use the TexLoaders vector and the tex for counter and we go through each texture loader, 
             // so if one fails we can see the exact number
-            VERIFY_EXPR(TexLoaders[tex]);
-            VERIFY(tex == 0 || TexLoaders[tex] -> GetTextureDesc() == TexLoaders[0] -> GetTextureDesc(), "All tex sizes are the same");
+            if (!TexLoaders[tex])
+            {
+                std::cerr << "Failed to load texture array source: " << FileName << std::endl;
+                return;
+            }
+            if (tex > 0 && TexLoaders[tex]->GetTextureDesc() != TexLoaders[0]->GetTextureDesc())
+            {
+                std::cerr << "Texture array sources must have matching dimensions and formats." << std::endl;
+                return;
+            }
         }
 
         Diligent::TextureDesc TexArrDesc = TexLoaders[0] -> GetTextureDesc();
@@ -66,9 +81,16 @@ void LucentCore::Texture::LoadTexture()
         Diligent::TextureData InitData{SubresData.data(), TexFinalSize};
         Diligent::RefCntAutoPtr<Diligent::ITexture> pTexArray;
 
-        m_GraphicsDevice.GetDevice() -> CreateTexture(TexArrDesc, &InitData, &pTexArray);
+        m_GraphicsDevice.GetDevice()->CreateTexture(TexArrDesc, &InitData, &pTexArray);
+        if (!pTexArray)
+        {
+            std::cerr << "Failed to create the GPU texture array." << std::endl;
+            return;
+        }
 
-        m_TextureSRV = pTexArray -> GetDefaultView(Diligent::TEXTURE_VIEW_SHADER_RESOURCE);
+        m_TextureSRV = pTexArray->GetDefaultView(Diligent::TEXTURE_VIEW_SHADER_RESOURCE);
+        if (!m_TextureSRV)
+            std::cerr << "Failed to create the texture array shader-resource view." << std::endl;
 
     }
     catch (const std::exception& e) {

@@ -14,7 +14,7 @@ namespace
     }
 }
 
-namespace LucentCore
+namespace GRACE
 {
     /** First-person camera with configurable movement, orientation, and projection. */
     class Camera 
@@ -96,11 +96,11 @@ public:
         const glm::mat4& GetProjMatrix()  const { return m_ProjMatrix;  }
 
         /** @return Camera right direction in world space. */
-        glm::vec3 GetWorldRight() const { return glm::vec3(m_ViewMatrix[1][1], m_ViewMatrix[2][1], m_ViewMatrix[3][1]); }
+        glm::vec3 GetWorldRight() const { return glm::normalize(glm::vec3(m_WorldMatrix[0])); }
         /** @return Camera up direction in world space. */
-        glm::vec3 GetWorldUp()    const { return glm::vec3(m_ViewMatrix[1][2], m_ViewMatrix[2][2], m_ViewMatrix[3][2]); }
+        glm::vec3 GetWorldUp()    const { return glm::normalize(glm::vec3(m_WorldMatrix[1])); }
         /** @return Camera forward direction in world space. */
-        glm::vec3 GetWorldAhead() const { return glm::vec3(m_ViewMatrix[1][3], m_ViewMatrix[2][3], m_ViewMatrix[3][3]); }
+        glm::vec3 GetWorldAhead() const { return glm::normalize(glm::vec3(m_WorldMatrix[2])); }
 
         // Reference coordinate system
         /** Sets and orthogonalizes the camera's reference right and up axes.
@@ -118,7 +118,7 @@ public:
 
         // Projection
         /** @return The parameters currently used for projection. */
-        const ProjectionAttribs& GetProjAttribs() { return m_ProjAttribs; }
+        const ProjectionAttribs& GetProjAttribs() const { return m_ProjAttribs; }
         /** Updates projection parameters and rebuilds the perspective matrix.
          * @param NearClipPlane Near clipping distance.
          * @param FarClipPlane Far clipping distance.
@@ -144,11 +144,11 @@ private:
         MouseState m_LastMouseState;
 
         // Camera transforms
-        glm::mat4 m_ViewMatrix;
-        glm::mat4 m_WorldMatrix;
-        glm::mat4 m_ProjMatrix;
+        glm::mat4 m_ViewMatrix{1.0f};
+        glm::mat4 m_WorldMatrix{1.0f};
+        glm::mat4 m_ProjMatrix{1.0f};
         
-        glm::vec3 m_Pos;
+        glm::vec3 m_Pos{0.0f};
 
         // Reference axes
         glm::vec3 m_ReferenceRightAxis = {1, 0, 0};

@@ -6,7 +6,7 @@
 
 ```cpp
 const Diligent::Uint32 VertexSize =
-    sizeof(LucentCore::Vertex);
+    sizeof(GRACE::Vertex);
 ```
 
 ## 2. Converting Types with `static_cast`

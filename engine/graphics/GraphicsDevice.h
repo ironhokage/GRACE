@@ -11,7 +11,7 @@
 #include "SwapChain.h"
 #include "NativeWindow.h"
 
-namespace LucentCore
+namespace GRACE
 {
     /** Owns the Diligent render device, immediate context, and swap chain. */
     class GraphicsDevice

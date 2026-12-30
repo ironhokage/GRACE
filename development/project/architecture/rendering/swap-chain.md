@@ -4,7 +4,7 @@
 
 A swap chain manages the images used to present rendered frames to a window. It also exposes the current back buffer and associated presentation information.
 
-## LucentCore
+## GRACE
 
 `GraphicsDevice::InitRenderDevice` creates the swap chain using the native window and a `SwapChainDesc`. The application obtains its dimensions from the swap-chain description and forwards framebuffer resize events to `GraphicsDevice::OnResize()`.
 
