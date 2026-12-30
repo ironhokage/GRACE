@@ -39,7 +39,8 @@ namespace LucentCore
                 case KeyState::Press:   it->state = KeyState::Repeat; ++it; break;
                 case KeyState::Repeat:  ++it; break;
                 case KeyState::None:
-                  break;
+                    it = m_ActiveKeys.erase(it);
+                    break;
             }
         }
     }
